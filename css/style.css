@@ -11,7 +11,6 @@
   --color-accent: #C0FF72;
   --color-accent-soft: rgba(192, 255, 114, 0.15);
   --color-accent-dark: #2E4D1F;
-  --color-whatsapp: #25d366;
   --color-border: rgba(192, 255, 114, 0.18);
 
   --font-base: 'Raleway', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -84,8 +83,8 @@ p { margin: 0 0 1em; }
 }
 .btn-outline { background: transparent; border-color: var(--color-accent); color: var(--color-text); }
 .btn-outline:hover { background: var(--color-accent); color: var(--color-bg); }
-.btn-whatsapp { background: var(--color-whatsapp); color: #fff; }
-.btn-whatsapp:hover { background: #1fb659; box-shadow: 0 8px 20px rgba(37,211,102,.35); }
+.btn-whatsapp { background: var(--color-accent); color: var(--color-bg); border-color: var(--color-accent); }
+.btn-whatsapp:hover { background: var(--color-bg-raised); color: var(--color-accent); box-shadow: 0 0 22px rgba(192,255,114,.35); }
 .btn-lg { padding: 18px 36px; font-size: 1.05rem; }
 .btn-block { width: 100%; }
 
@@ -107,9 +106,10 @@ p { margin: 0 0 1em; }
   height: 76px;
 }
 .logo {
-  font-weight: 800;
-  font-size: 1.15rem;
-  letter-spacing: .02em;
+  font-family: var(--font-script);
+  font-weight: 700;
+  font-size: 1.6rem;
+  letter-spacing: .01em;
   color: var(--color-text);
 }
 .logo span { color: var(--color-accent); margin-left: 4px; }
@@ -189,7 +189,7 @@ p { margin: 0 0 1em; }
   font-family: var(--font-script);
   text-transform: none;
   letter-spacing: .01em;
-  font-size: 1.9rem;
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
   font-weight: 700;
   margin-bottom: 4px;
 }
@@ -371,22 +371,35 @@ fieldset.form-row { border: none; padding: 0; margin: 0; }
 /* ==========================================================================
    Footer
    ========================================================================== */
-.site-footer { background: var(--color-bg-alt); color: var(--color-text-muted); padding: 64px 0 24px; border-top: 1px solid var(--color-border); }
-.footer-grid {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1fr;
-  gap: 32px;
-  padding-bottom: 40px;
+.site-footer { background: var(--color-bg-alt); color: var(--color-text-muted); padding-block: 3rem; border-top: 1px solid var(--color-border); }
+.footer-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: center;
+  text-align: center;
 }
-.footer-grid h4 { color: var(--color-accent); font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 14px; }
-.footer-grid p { font-size: .9rem; margin-bottom: 8px; }
-.footer-grid a:hover { color: var(--color-accent); }
-.logo-footer { color: var(--color-text); margin-bottom: 12px; display: inline-block; }
-.footer-bottom {
-  border-top: 1px solid var(--color-border);
-  padding-top: 20px;
-  font-size: .8rem;
-  color: var(--color-text-muted);
+.footer-row p { margin: 0; font-size: .85rem; }
+
+.footer-icons { display: flex; gap: 12px; }
+.footer-icons a {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+}
+.footer-icons a:hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-bg); transform: translateY(-2px); }
+
+.footer-legal { font-size: .85rem; }
+.footer-legal a:hover { color: var(--color-accent); }
+
+@media (min-width: 700px) {
+  .footer-row { flex-direction: row; justify-content: space-between; text-align: left; }
 }
 
 /* ==========================================================================
@@ -402,7 +415,6 @@ fieldset.form-row { border: none; padding: 0; margin: 0; }
   .about-grid, .contact-grid { grid-template-columns: 1fr; }
   .cards-grid { grid-template-columns: 1fr 1fr; }
   .pricing-grid { grid-template-columns: 1fr 1fr; }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
   .price-highlight { transform: none; }
 }
 
@@ -430,6 +442,5 @@ fieldset.form-row { border: none; padding: 0; margin: 0; }
   .section { padding: 64px 0; }
   .cards-grid { grid-template-columns: 1fr; }
   .pricing-grid { grid-template-columns: 1fr; }
-  .footer-grid { grid-template-columns: 1fr; }
   .hero { min-height: 100vh; text-align: left; }
 }

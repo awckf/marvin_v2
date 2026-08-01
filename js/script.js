@@ -36,3 +36,11 @@ if ('IntersectionObserver' in window && revealEls.length) {
 // Footer year
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+// Pre-select the matching "Vous souhaitez" option when arriving via the e-book CTA
+document.querySelectorAll('.cta-ebook').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const radio = document.querySelector('input[name="demande"][value="Programme e-book"]');
+    if (radio) radio.checked = true;
+  });
+});

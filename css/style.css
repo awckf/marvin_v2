@@ -555,6 +555,26 @@ fieldset.form-row { border: none; padding: 0; margin: 0; }
   .hexacoop-banner { flex-direction: column; text-align: center; }
   .ebook-banner { flex-direction: column; }
   .ebook-stamp { width: 76px; height: 76px; font-size: 1.05rem; top: -16px; right: 20px; }
+
+  .table-wrap { overflow-x: visible; border: none; }
+  .pricing-table { min-width: 0; }
+  .pricing-table thead { display: none; }
+  .pricing-table, .pricing-table tbody, .pricing-table tr, .pricing-table td { display: block; width: 100%; }
+  .pricing-table tbody tr {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    padding: 14px 16px;
+  }
+  .pricing-table tbody tr:last-child { margin-bottom: 0; }
+  .pricing-table td { padding: 4px 0; }
+  .pricing-table tbody td:first-child { font-size: 1rem; margin-bottom: 4px; }
+  .pricing-table td[data-label]::before {
+    content: attr(data-label) " : ";
+    font-weight: 600;
+    color: var(--color-text-muted);
+  }
+  .pricing-table td.reduced::before { color: var(--color-accent); }
   .ebook-offer { border-left: none; border-top: 1px solid var(--color-border); padding-left: 0; padding-top: 24px; width: 100%; }
   .ebook-pillars { grid-template-columns: 1fr; }
   .hero { min-height: 100vh; text-align: left; }

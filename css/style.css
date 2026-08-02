@@ -331,8 +331,22 @@ p { margin: 0 0 1em; }
 .pricing-table td.reduced { color: var(--color-accent); font-weight: 800; }
 .pricing-table td.provisional { color: var(--color-provisional); font-weight: 800; }
 .pricing-table .muted { color: var(--color-text-muted); font-weight: 400; font-size: .85rem; }
-.pricing-table .check { color: var(--color-accent); font-weight: 800; margin-right: 4px; }
-.pricing-table .cross { color: var(--color-text-muted); }
+.pricing-table .check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  font-size: .82rem;
+  font-weight: 900;
+  margin-right: 6px;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.pricing-table .cross { color: var(--color-text-muted); opacity: .5; font-size: 1rem; }
 
 .compare-title { text-align: center; margin-bottom: 16px; }
 .compare-table thead th:not(:first-child) { text-align: center; color: var(--color-text); font-size: .85rem; }

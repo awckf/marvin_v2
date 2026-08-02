@@ -362,7 +362,7 @@ p { margin: 0 0 1em; }
 .pricing-table td.reduced { color: var(--color-accent); font-weight: 800; }
 .pricing-table td.provisional { color: var(--color-provisional); font-weight: 800; }
 .pricing-table .muted { color: var(--color-text-muted); font-weight: 400; font-size: .85rem; }
-.pricing-table .check {
+.check {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -377,13 +377,7 @@ p { margin: 0 0 1em; }
   vertical-align: middle;
   flex-shrink: 0;
 }
-.pricing-table .cross { color: var(--color-text-muted); opacity: .5; font-size: 1rem; }
-
-.compare-title { text-align: center; margin-bottom: 16px; }
-.compare-table thead th:not(:first-child) { text-align: center; color: var(--color-text); font-size: .85rem; }
-.compare-table thead th:last-child { color: var(--color-accent); }
-.compare-table tbody td:not(:first-child) { text-align: center; }
-.compare-table tbody td:first-child { color: var(--color-text-muted); font-weight: 500; }
+.cross { color: var(--color-text-muted); opacity: .5; font-size: 1rem; }
 
 .table-tag {
   display: inline-block;
@@ -406,7 +400,81 @@ p { margin: 0 0 1em; }
   font-size: .9rem;
 }
 
-.pricing-cta { text-align: center; margin-top: 24px; }
+.formula-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 32px 0 40px;
+}
+.formula-card {
+  background: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+}
+.formula-card-highlight { border-color: var(--color-accent); box-shadow: 0 0 30px rgba(192,255,114,.12); }
+.formula-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  font-weight: 800;
+  font-size: .85rem;
+  margin-bottom: 14px;
+}
+.formula-card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+.formula-price { font-size: 1rem; font-weight: 600; color: var(--color-text); margin-bottom: 16px; }
+.formula-price strong { color: var(--color-accent); font-size: 1.7rem; font-weight: 900; }
+.formula-price .muted { font-size: .8rem; font-weight: 500; color: var(--color-text-muted); }
+.formula-checks { flex-grow: 1; margin: 0 0 18px; }
+.formula-checks li { display: flex; align-items: flex-start; gap: 0; font-size: .85rem; color: var(--color-text-muted); margin-bottom: 10px; }
+.formula-checks li:last-child { margin-bottom: 0; }
+.formula-link {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  text-align: center;
+}
+.formula-link:hover { text-decoration: underline; }
+.formula-card .btn { margin-top: 4px; }
+
+.formula-details {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+  padding: 0 24px;
+  background: var(--color-bg-alt);
+}
+.formula-details summary {
+  cursor: pointer;
+  padding: 18px 0;
+  font-weight: 700;
+  font-size: .98rem;
+  color: var(--color-text);
+  list-style: none;
+}
+.formula-details summary::-webkit-details-marker { display: none; }
+.formula-details summary::after {
+  content: "+ voir le détail";
+  float: right;
+  color: var(--color-accent);
+  font-size: .78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+}
+.formula-details[open] summary::after { content: "− masquer"; }
+.formula-details[open] summary { border-bottom: 1px solid var(--color-border); }
+.formula-details > *:not(summary) { margin-top: 24px; }
+.formula-details > *:last-child { margin-bottom: 24px; }
 
 /* Formule Abonnement Premium — pillars & promise */
 .ebook-pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; margin: 24px 0 0; }
@@ -529,6 +597,7 @@ fieldset.form-row { border: none; padding: 0; margin: 0; }
 @media (max-width: 900px) {
   .about-grid, .contact-grid { grid-template-columns: 1fr; }
   .cards-grid { grid-template-columns: 1fr 1fr; }
+  .formula-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 640px) {
@@ -555,6 +624,10 @@ fieldset.form-row { border: none; padding: 0; margin: 0; }
   .section { padding: 64px 0; }
   .cards-grid { grid-template-columns: 1fr; }
   .hexacoop-banner { flex-direction: column; text-align: center; }
+  .formula-details { padding: 0 16px; }
+  .formula-details summary { padding: 16px 0; font-size: .9rem; }
+  .formula-details summary::after { content: "+"; float: right; }
+  .formula-details[open] summary::after { content: "−"; }
   .hexacoop-stamp { width: 72px; height: 72px; font-size: 1.05rem; top: -16px; right: 16px; }
   .hexacoop-steps { text-align: left; }
 

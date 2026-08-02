@@ -331,6 +331,14 @@ p { margin: 0 0 1em; }
 .pricing-table td.reduced { color: var(--color-accent); font-weight: 800; }
 .pricing-table td.provisional { color: var(--color-provisional); font-weight: 800; }
 .pricing-table .muted { color: var(--color-text-muted); font-weight: 400; font-size: .85rem; }
+.pricing-table .check { color: var(--color-accent); font-weight: 800; margin-right: 4px; }
+.pricing-table .cross { color: var(--color-text-muted); }
+
+.compare-title { text-align: center; margin-bottom: 16px; }
+.compare-table thead th:not(:first-child) { text-align: center; color: var(--color-text); font-size: .85rem; }
+.compare-table thead th:last-child { color: var(--color-accent); }
+.compare-table tbody td:not(:first-child) { text-align: center; }
+.compare-table tbody td:first-child { color: var(--color-text-muted); font-weight: 500; }
 
 .table-tag {
   display: inline-block;
@@ -372,15 +380,6 @@ p { margin: 0 0 1em; }
   height: 6px;
   border-radius: 50%;
   background: var(--color-accent);
-}
-.ebook-promise {
-  margin: 20px 0 0;
-  padding: 14px 18px;
-  border-left: 3px solid var(--color-accent);
-  background: var(--color-bg-alt);
-  color: var(--color-text);
-  font-size: .88rem;
-  font-style: italic;
 }
 
 /* Testimonials */

@@ -405,7 +405,6 @@ p { margin: 0 0 1em; }
   text-align: center;
 }
 .pack-card-highlight { border-color: var(--color-accent); box-shadow: 0 0 30px rgba(192,255,114,.12); }
-.pack-estimate { position: absolute; top: 18px; right: 18px; }
 .pack-card h3 { font-size: 1.1rem; margin-bottom: 2px; }
 .pack-sub { font-size: .82rem; color: var(--color-text-muted); margin-bottom: 18px; }
 .pack-price { margin: 0; }
@@ -417,6 +416,20 @@ p { margin: 0 0 1em; }
 .pack-line strong { color: var(--color-text); font-weight: 800; }
 .pack-line .dim { color: var(--color-text-muted); }
 .pack-line.dim { color: var(--color-text-muted); text-transform: uppercase; font-size: .72rem; letter-spacing: .04em; }
+.pack-line.pack-feature { color: var(--color-text); font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  font-size: .75rem;
+  font-weight: 900;
+  flex-shrink: 0;
+}
 .pack-card .btn { margin-top: 20px; }
 
 /* Testimonials */

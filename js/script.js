@@ -37,10 +37,10 @@ if ('IntersectionObserver' in window && revealEls.length) {
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-// Pre-select the matching "Vous souhaitez" option when arriving via the Premium CTA
+// Pre-select the matching "Vous souhaitez" option when arriving via the Pack 2 CTA
 document.querySelectorAll('.cta-premium').forEach((btn) => {
   btn.addEventListener('click', () => {
-    const radio = document.querySelector('input[name="demande"][value="Formule Abonnement Premium"]');
+    const radio = document.querySelector('input[name="demande"][value="Pack 2 (16 séances)"]');
     if (radio) radio.checked = true;
   });
 });

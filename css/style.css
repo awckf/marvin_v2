@@ -275,6 +275,7 @@ p { margin: 0 0 1em; }
   display: flex;
   flex-direction: column;
   text-align: center;
+  overflow: hidden;
 }
 .price-highlight {
   background: var(--color-bg-raised);
@@ -287,9 +288,26 @@ p { margin: 0 0 1em; }
   margin: 24px auto 40px;
   transform: none;
 }
-.price { font-size: 2rem; font-weight: 900; margin: 8px 0; color: var(--color-accent); }
-.price span { font-size: .9rem; font-weight: 500; color: var(--color-text-muted); }
-.price-desc { flex-grow: 1; font-size: .9rem; color: var(--color-text-muted); }
+.price-desc { font-size: .9rem; color: var(--color-text-muted); }
+
+.price-ribbon {
+  position: absolute;
+  top: 18px;
+  left: -38px;
+  width: 150px;
+  transform: rotate(-45deg);
+  background: var(--color-accent);
+  color: var(--color-bg);
+  font-size: .68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  text-align: center;
+  padding: 4px 0;
+}
+.price-block-lg { margin: 18px 0 20px; }
+.price-block-lg strong.reduced { display: block; font-size: 2.4rem; font-weight: 900; color: var(--color-accent); line-height: 1; }
+.price-block-lg small { display: block; margin-top: 8px; font-size: .8rem; color: var(--color-text-muted); }
 
 .hexacoop-banner {
   position: relative;
@@ -345,22 +363,6 @@ p { margin: 0 0 1em; }
 .hexacoop-steps li { margin-bottom: 4px; }
 .hexacoop-steps li::marker { color: var(--color-accent); font-weight: 700; }
 
-.check {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--color-accent);
-  color: var(--color-bg);
-  font-size: .82rem;
-  font-weight: 900;
-  margin-right: 6px;
-  vertical-align: middle;
-  flex-shrink: 0;
-}
-.cross { color: var(--color-text-muted); opacity: .5; font-size: 1rem; }
 
 .table-tag {
   display: inline-block;
@@ -383,59 +385,39 @@ p { margin: 0 0 1em; }
   font-size: .9rem;
 }
 
-.formula-grid {
+.pack-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 24px;
-  margin: 32px 0 40px;
+  margin: 0 0 40px;
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
 }
-.formula-card {
+.pack-card {
+  position: relative;
   background: var(--color-bg-alt);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
   padding: 28px;
   display: flex;
   flex-direction: column;
+  text-align: center;
 }
-.formula-card-highlight { border-color: var(--color-accent); box-shadow: 0 0 30px rgba(192,255,114,.12); }
-.formula-number {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--color-accent);
-  color: var(--color-bg);
-  font-weight: 800;
-  font-size: .85rem;
-  margin-bottom: 14px;
-}
-.formula-card h3 { font-size: 1.05rem; margin-bottom: 4px; }
-.formula-sub { font-size: .8rem; color: var(--color-text-muted); margin-bottom: 18px; }
-
-.formula-prices { margin: 0 0 18px; padding-top: 14px; border-top: 1px solid var(--color-border); }
-.formula-prices li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: .85rem;
-  color: var(--color-text-muted);
-  padding: 7px 0;
-}
-.formula-prices li + li { border-top: 1px dashed var(--color-border); }
-.formula-prices li i { font-style: normal; color: var(--color-text-muted); font-size: .78rem; }
-.formula-prices li strong { color: var(--color-text); font-weight: 800; white-space: nowrap; }
-.formula-prices li strong i { font-size: .72rem; font-weight: 500; color: var(--color-text-muted); margin-left: 1px; }
-
-.price-block { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
-.price-block strong.reduced { color: var(--color-accent); font-weight: 900; font-size: 1.05rem; white-space: nowrap; }
-.price-block small { font-size: .66rem; color: var(--color-text-muted); font-weight: 500; white-space: nowrap; }
-
-.formula-checks { flex-grow: 1; margin: 0 0 18px; }
-.formula-checks li { display: flex; align-items: flex-start; gap: 0; font-size: .85rem; color: var(--color-text-muted); margin-bottom: 10px; }
-.formula-checks li:last-child { margin-bottom: 0; }
+.pack-card-highlight { border-color: var(--color-accent); box-shadow: 0 0 30px rgba(192,255,114,.12); }
+.pack-estimate { position: absolute; top: 18px; right: 18px; }
+.pack-card h3 { font-size: 1.1rem; margin-bottom: 2px; }
+.pack-sub { font-size: .82rem; color: var(--color-text-muted); margin-bottom: 18px; }
+.pack-price { margin: 0; }
+.pack-price strong.reduced { font-size: 2.2rem; font-weight: 900; color: var(--color-accent); line-height: 1; }
+.pack-unit { font-size: .78rem; color: var(--color-text-muted); margin-left: 4px; }
+.pack-caption { display: block; font-size: .78rem; color: var(--color-text-muted); margin-top: 6px; }
+.pack-divider { height: 1px; background: var(--color-border); margin: 16px 0; }
+.pack-line { font-size: .88rem; color: var(--color-text-muted); margin: 0; }
+.pack-line strong { color: var(--color-text); font-weight: 800; }
+.pack-line .dim { color: var(--color-text-muted); }
+.pack-line.dim { color: var(--color-text-muted); text-transform: uppercase; font-size: .72rem; letter-spacing: .04em; }
+.pack-card .btn { margin-top: 20px; }
 
 /* Testimonials */
 .testimonial-card {
@@ -539,7 +521,7 @@ fieldset.form-row { border: none; padding: 0; margin: 0; }
 @media (max-width: 900px) {
   .about-grid, .contact-grid { grid-template-columns: 1fr; }
   .cards-grid { grid-template-columns: 1fr 1fr; }
-  .formula-grid { grid-template-columns: 1fr; }
+  .pack-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 640px) {
@@ -567,7 +549,7 @@ fieldset.form-row { border: none; padding: 0; margin: 0; }
   .cards-grid { grid-template-columns: 1fr; }
   .hexacoop-banner { flex-direction: column; text-align: center; }
   .hexacoop-stamp { width: 72px; height: 72px; font-size: 1.05rem; top: -16px; right: 16px; }
-  .formula-prices li { flex-wrap: wrap; }
+  .price-block-lg strong.reduced { font-size: 2rem; }
   .hexacoop-steps { text-align: left; }
   .hero { min-height: 100vh; text-align: left; }
 }

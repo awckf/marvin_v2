@@ -11,6 +11,7 @@
   --color-accent: #C0FF72;
   --color-accent-soft: rgba(192, 255, 114, 0.15);
   --color-accent-dark: #2E4D1F;
+  --color-provisional: #F0A93E;
   --color-border: rgba(192, 255, 114, 0.18);
 
   --font-base: 'Raleway', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -286,20 +287,6 @@ p { margin: 0 0 1em; }
   margin: 24px auto 40px;
   transform: none;
 }
-.price-tag {
-  position: absolute;
-  top: -12px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: var(--color-accent);
-  color: var(--color-bg);
-  font-size: .72rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: .05em;
-  padding: 5px 14px;
-  border-radius: 999px;
-}
 .price { font-size: 2rem; font-weight: 900; margin: 8px 0; color: var(--color-accent); }
 .price span { font-size: .9rem; font-weight: 500; color: var(--color-text-muted); }
 .price-desc { flex-grow: 1; font-size: .9rem; color: var(--color-text-muted); }
@@ -342,7 +329,22 @@ p { margin: 0 0 1em; }
 .pricing-table tbody tr { border-top: 1px solid var(--color-border); }
 .pricing-table tbody td:first-child { color: var(--color-text); font-weight: 600; }
 .pricing-table td.reduced { color: var(--color-accent); font-weight: 800; }
+.pricing-table td.provisional { color: var(--color-provisional); font-weight: 800; }
 .pricing-table .muted { color: var(--color-text-muted); font-weight: 400; font-size: .85rem; }
+
+.table-tag {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: .65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  padding: 2px 9px;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+.table-tag-accent { background: var(--color-accent); color: var(--color-bg); }
+.table-tag-provisional { background: transparent; border: 1px solid var(--color-provisional); color: var(--color-provisional); }
 
 .pricing-note {
   text-align: center;
@@ -351,44 +353,10 @@ p { margin: 0 0 1em; }
   font-size: .9rem;
 }
 
-/* E-book offer */
-.ebook-banner {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 40px;
-  background: linear-gradient(160deg, var(--color-bg) 0%, var(--color-bg-raised) 130%);
-  border: 2px solid var(--color-accent);
-  border-radius: var(--radius);
-  padding: 40px;
-  box-shadow: 0 0 50px rgba(192,255,114,.18), var(--shadow);
-}
-.ebook-stamp {
-  position: absolute;
-  top: -20px;
-  right: 36px;
-  width: 92px;
-  height: 92px;
-  border-radius: 50%;
-  background: var(--color-accent);
-  color: var(--color-bg);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  transform: rotate(-9deg);
-  border: 3px dashed var(--color-bg);
-  box-shadow: 0 8px 24px rgba(192,255,114,.4);
-  font-size: 1.3rem;
-  font-weight: 900;
-  line-height: 1;
-  z-index: 1;
-}
-.ebook-stamp span { font-size: .5rem; text-transform: uppercase; letter-spacing: .04em; font-weight: 700; margin-top: 3px; }
-.ebook-content { flex: 1.6; }
-.ebook-content h2 { font-size: clamp(1.4rem, 2.5vw, 1.8rem); margin: 4px 0 12px; }
-.ebook-desc { color: var(--color-text-muted); margin-bottom: 18px; }
-.ebook-pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
+.pricing-cta { text-align: center; margin-top: 24px; }
+
+/* Formule Abonnement Premium — pillars & promise */
+.ebook-pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; margin: 24px 0 0; }
 .ebook-pillars li {
   position: relative;
   padding-left: 20px;
@@ -414,16 +382,6 @@ p { margin: 0 0 1em; }
   font-size: .88rem;
   font-style: italic;
 }
-.ebook-offer {
-  flex: 1;
-  flex-shrink: 0;
-  text-align: center;
-  border-left: 1px solid var(--color-border);
-  padding-left: 40px;
-}
-.ebook-price { font-size: 2.2rem; font-weight: 900; color: var(--color-accent); margin: 0 0 6px; }
-.ebook-price-old { font-size: 1.1rem; font-weight: 500; color: var(--color-text-muted); text-decoration: line-through; margin-right: 8px; }
-.ebook-limited { font-size: .8rem; color: var(--color-text-muted); margin-bottom: 18px; }
 
 /* Testimonials */
 .testimonial-card {
@@ -553,8 +511,6 @@ fieldset.form-row { border: none; padding: 0; margin: 0; }
   .section { padding: 64px 0; }
   .cards-grid { grid-template-columns: 1fr; }
   .hexacoop-banner { flex-direction: column; text-align: center; }
-  .ebook-banner { flex-direction: column; }
-  .ebook-stamp { width: 76px; height: 76px; font-size: 1.05rem; top: -16px; right: 20px; }
 
   .table-wrap { overflow-x: visible; border: none; }
   .pricing-table { min-width: 0; }
@@ -575,7 +531,7 @@ fieldset.form-row { border: none; padding: 0; margin: 0; }
     color: var(--color-text-muted);
   }
   .pricing-table td.reduced::before { color: var(--color-accent); }
-  .ebook-offer { border-left: none; border-top: 1px solid var(--color-border); padding-left: 0; padding-top: 24px; width: 100%; }
+  .pricing-table td.provisional::before { color: var(--color-provisional); }
   .ebook-pillars { grid-template-columns: 1fr; }
   .hero { min-height: 100vh; text-align: left; }
 }

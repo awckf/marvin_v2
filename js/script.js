@@ -37,10 +37,10 @@ if ('IntersectionObserver' in window && revealEls.length) {
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-// Pre-select the matching "Vous souhaitez" option when arriving via the e-book CTA
-document.querySelectorAll('.cta-ebook').forEach((btn) => {
+// Pre-select the matching "Vous souhaitez" option when arriving via the Premium CTA
+document.querySelectorAll('.cta-premium').forEach((btn) => {
   btn.addEventListener('click', () => {
-    const radio = document.querySelector('input[name="demande"][value="Programme e-book"]');
+    const radio = document.querySelector('input[name="demande"][value="Formule Abonnement Premium"]');
     if (radio) radio.checked = true;
   });
 });

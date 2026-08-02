@@ -345,23 +345,6 @@ p { margin: 0 0 1em; }
 .hexacoop-steps li { margin-bottom: 4px; }
 .hexacoop-steps li::marker { color: var(--color-accent); font-weight: 700; }
 
-.pricing-table-title { font-size: 1.05rem; margin: 40px 0 16px; }
-.table-wrap { overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--radius); }
-.pricing-table { width: 100%; border-collapse: collapse; min-width: 480px; }
-.pricing-table th, .pricing-table td { padding: 14px 20px; text-align: left; font-size: .92rem; }
-.pricing-table thead th {
-  background: var(--color-bg-raised);
-  color: var(--color-accent);
-  font-size: .78rem;
-  text-transform: uppercase;
-  letter-spacing: .04em;
-  font-weight: 700;
-}
-.pricing-table tbody tr { border-top: 1px solid var(--color-border); }
-.pricing-table tbody td:first-child { color: var(--color-text); font-weight: 600; }
-.pricing-table td.reduced { color: var(--color-accent); font-weight: 800; }
-.pricing-table td.provisional { color: var(--color-provisional); font-weight: 800; }
-.pricing-table .muted { color: var(--color-text-muted); font-weight: 400; font-size: .85rem; }
 .check {
   display: inline-flex;
   align-items: center;
@@ -428,72 +411,34 @@ p { margin: 0 0 1em; }
   font-size: .85rem;
   margin-bottom: 14px;
 }
-.formula-card h3 { font-size: 1.05rem; margin-bottom: 6px; }
-.formula-price { font-size: 1rem; font-weight: 600; color: var(--color-text); margin-bottom: 16px; }
-.formula-price strong { color: var(--color-accent); font-size: 1.7rem; font-weight: 900; }
-.formula-price .muted { font-size: .8rem; font-weight: 500; color: var(--color-text-muted); }
+.formula-card h3 { font-size: 1.05rem; margin-bottom: 4px; }
+.formula-sub { font-size: .8rem; color: var(--color-text-muted); margin-bottom: 18px; }
+
+.formula-prices { margin: 0 0 18px; padding-top: 14px; border-top: 1px solid var(--color-border); }
+.formula-prices li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: .85rem;
+  color: var(--color-text-muted);
+  padding: 7px 0;
+}
+.formula-prices li + li { border-top: 1px dashed var(--color-border); }
+.formula-prices li i { font-style: normal; color: var(--color-text-muted); font-size: .78rem; }
+.formula-prices li strong { color: var(--color-text); font-weight: 800; white-space: nowrap; }
+.formula-prices li strong i { font-size: .72rem; font-weight: 500; color: var(--color-text-muted); margin-left: 1px; }
+.formula-prices li strong em.reduced {
+  display: inline-block;
+  font-style: normal;
+  color: var(--color-accent);
+  margin-left: 6px;
+  font-weight: 900;
+}
+
 .formula-checks { flex-grow: 1; margin: 0 0 18px; }
 .formula-checks li { display: flex; align-items: flex-start; gap: 0; font-size: .85rem; color: var(--color-text-muted); margin-bottom: 10px; }
 .formula-checks li:last-child { margin-bottom: 0; }
-.formula-link {
-  display: inline-block;
-  margin-top: 14px;
-  font-size: .82rem;
-  font-weight: 600;
-  color: var(--color-accent);
-  text-align: center;
-}
-.formula-link:hover { text-decoration: underline; }
-.formula-card .btn { margin-top: 4px; }
-
-.formula-details {
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  margin-bottom: 16px;
-  padding: 0 24px;
-  background: var(--color-bg-alt);
-}
-.formula-details summary {
-  cursor: pointer;
-  padding: 18px 0;
-  font-weight: 700;
-  font-size: .98rem;
-  color: var(--color-text);
-  list-style: none;
-}
-.formula-details summary::-webkit-details-marker { display: none; }
-.formula-details summary::after {
-  content: "+ voir le détail";
-  float: right;
-  color: var(--color-accent);
-  font-size: .78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .02em;
-}
-.formula-details[open] summary::after { content: "− masquer"; }
-.formula-details[open] summary { border-bottom: 1px solid var(--color-border); }
-.formula-details > *:not(summary) { margin-top: 24px; }
-.formula-details > *:last-child { margin-bottom: 24px; }
-
-/* Formule Abonnement Premium — pillars & promise */
-.ebook-pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; margin: 24px 0 0; }
-.ebook-pillars li {
-  position: relative;
-  padding-left: 20px;
-  font-size: .88rem;
-  color: var(--color-text-muted);
-}
-.ebook-pillars li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 8px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--color-accent);
-}
 
 /* Testimonials */
 .testimonial-card {
@@ -624,33 +569,8 @@ fieldset.form-row { border: none; padding: 0; margin: 0; }
   .section { padding: 64px 0; }
   .cards-grid { grid-template-columns: 1fr; }
   .hexacoop-banner { flex-direction: column; text-align: center; }
-  .formula-details { padding: 0 16px; }
-  .formula-details summary { padding: 16px 0; font-size: .9rem; }
-  .formula-details summary::after { content: "+"; float: right; }
-  .formula-details[open] summary::after { content: "−"; }
   .hexacoop-stamp { width: 72px; height: 72px; font-size: 1.05rem; top: -16px; right: 16px; }
+  .formula-prices li { flex-wrap: wrap; }
   .hexacoop-steps { text-align: left; }
-
-  .table-wrap { overflow-x: visible; border: none; }
-  .pricing-table { min-width: 0; }
-  .pricing-table thead { display: none; }
-  .pricing-table, .pricing-table tbody, .pricing-table tr, .pricing-table td { display: block; width: 100%; }
-  .pricing-table tbody tr {
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius);
-    margin-bottom: 12px;
-    padding: 14px 16px;
-  }
-  .pricing-table tbody tr:last-child { margin-bottom: 0; }
-  .pricing-table td { padding: 4px 0; }
-  .pricing-table tbody td:first-child { font-size: 1rem; margin-bottom: 4px; }
-  .pricing-table td[data-label]::before {
-    content: attr(data-label) " : ";
-    font-weight: 600;
-    color: var(--color-text-muted);
-  }
-  .pricing-table td.reduced::before { color: var(--color-accent); }
-  .pricing-table td.provisional::before { color: var(--color-provisional); }
-  .ebook-pillars { grid-template-columns: 1fr; }
   .hero { min-height: 100vh; text-align: left; }
 }

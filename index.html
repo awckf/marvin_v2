@@ -38,7 +38,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Raleway:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="css/style.css?v=8">
+<link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body>
 
@@ -176,151 +176,66 @@
         <div class="formula-card">
           <span class="formula-number">1</span>
           <h3>Formule Séance</h3>
-          <p class="formula-price">Dès <strong>30€</strong><span class="muted"> /séance</span></p>
-          <ul class="formula-checks">
-            <li><span class="check">✓</span> Dégressif au volume, jusqu'à -12,5%</li>
-            <li><span class="check">✓</span> 50% de crédit d'impôt immédiat (Hexacoop)</li>
+          <p class="formula-sub">Dégressif au volume, sans engagement</p>
+          <ul class="formula-prices">
+            <li><span>1 séance</span><strong>40€<em class="reduced">35€*</em></strong></li>
+            <li><span>8 séances <i>(2 mois)</i></span><strong>37€<em class="reduced">32€*</em></strong></li>
+            <li><span>16 séances <i>(3 mois)</i><span class="table-tag table-tag-accent">Meilleure valeur</span></span><strong>35€<em class="reduced">30€*</em></strong></li>
           </ul>
-          <a href="#detail-seance" class="formula-link">Voir le détail des tarifs ↓</a>
+          <ul class="formula-checks">
+            <li><span class="check">✓</span> Dégressif jusqu'à -12,5% au volume</li>
+            <li><span class="check">✓</span> *50% crédit d'impôt Hexacoop immédiat</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline btn-block">Je réserve</a>
         </div>
 
         <div class="formula-card">
           <span class="formula-number">2</span>
           <h3>Formule Abonnement</h3>
-          <p class="formula-price">Dès <strong>56€</strong><span class="muted"> /mois</span> <span class="table-tag table-tag-provisional">Estimé</span></p>
+          <p class="formula-sub">Dégressif à l'engagement <span class="table-tag table-tag-provisional">Estimé</span></p>
+          <ul class="formula-prices">
+            <li><span>Sans engagement</span><strong>70€<i>/mois</i></strong></li>
+            <li><span>Trimestriel <i>(3 mois)</i></span><strong>63€<i>/mois</i></strong></li>
+            <li><span>Semestriel <i>(6 mois)</i></span><strong>56€<i>/mois</i></strong></li>
+          </ul>
           <ul class="formula-checks">
             <li><span class="check">✓</span> Suivi téléphonique chaque semaine</li>
             <li><span class="check">✓</span> Dégressif à l'engagement (3/6 mois)</li>
           </ul>
-          <a href="#detail-abonnement" class="formula-link">Voir le détail des tarifs ↓</a>
+          <a href="#contact" class="btn btn-outline btn-block">Je réserve</a>
         </div>
 
         <div class="formula-card formula-card-highlight">
           <span class="formula-number">3</span>
           <h3>Formule Abonnement Premium</h3>
-          <p class="formula-price">Dès <strong>80€</strong><span class="muted"> /mois</span></p>
+          <p class="formula-sub">Dégressif à l'engagement, nutrition &amp; ebook</p>
+          <ul class="formula-prices">
+            <li><span>Sans engagement <i>(lancement)</i></span><strong>100€<i>/mois</i></strong></li>
+            <li><span>Trimestriel <i>(3 mois)</i></span><strong>90€<i>/mois</i></strong></li>
+            <li><span>Semestriel <i>(6 mois)</i><span class="table-tag table-tag-accent">Meilleure valeur</span></span><strong>80€<i>/mois</i></strong></li>
+          </ul>
           <ul class="formula-checks">
             <li><span class="check">✓</span> Conseils nutrition personnalisés</li>
             <li><span class="check">✓</span> Programme ebook complet</li>
             <li><span class="check">✓</span> Suivi téléphonique hebdo inclus</li>
           </ul>
           <a href="#contact" class="btn btn-accent btn-block cta-premium">Je réserve ma place</a>
-          <a href="#detail-premium" class="formula-link">Voir le détail des tarifs ↓</a>
         </div>
       </div>
 
-      <!-- DÉTAIL 1 : SÉANCE -->
-      <details class="formula-details" id="detail-seance">
-        <summary>1. Formule Séance <span class="muted">— dégressif, sans engagement</span></summary>
-        <div class="hexacoop-banner">
-          <div class="hexacoop-stamp">50%<span>Crédit d'impôt immédiat</span></div>
-          <img src="images/hexacoop-logo.png" alt="Logo Hexa-coop" class="hexacoop-logo">
-          <div class="hexacoop-text">
-            <h3>50% de crédit d'impôt valable immédiatement !</h3>
-            <p>Grâce à mon partenariat avec <a href="https://www.hexa-coop.com" target="_blank" rel="noopener">Hexa-coop</a>, bénéficiez en tant que particulier d'une réduction immédiate sur chaque séance individuelle, sans attendre votre déclaration d'impôts.</p>
-            <ol class="hexacoop-steps">
-              <li>Ton coach remplit ta fiche client chez Hexacoop</li>
-              <li>Il renseigne le nombre d'heures de coaching</li>
-              <li>Tu règles ton coach directement sur le site Hexacoop</li>
-            </ol>
-          </div>
+      <div class="hexacoop-banner">
+        <div class="hexacoop-stamp">50%<span>Crédit d'impôt immédiat</span></div>
+        <img src="images/hexacoop-logo.png" alt="Logo Hexa-coop" class="hexacoop-logo">
+        <div class="hexacoop-text">
+          <h3>*50% de crédit d'impôt valable immédiatement (Formule Séance)</h3>
+          <p>Grâce à mon partenariat avec <a href="https://www.hexa-coop.com" target="_blank" rel="noopener">Hexa-coop</a>, bénéficiez en tant que particulier d'une réduction immédiate sur chaque séance individuelle, sans attendre votre déclaration d'impôts.</p>
+          <ol class="hexacoop-steps">
+            <li>Ton coach remplit ta fiche client chez Hexacoop</li>
+            <li>Il renseigne le nombre d'heures de coaching</li>
+            <li>Tu règles ton coach directement sur le site Hexacoop</li>
+          </ol>
         </div>
-        <div class="table-wrap">
-          <table class="pricing-table">
-            <thead>
-              <tr>
-                <th>Formule</th>
-                <th>Tarif horaire</th>
-                <th>Tarif après réduction Hexacoop</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>1 séance</td>
-                <td data-label="Tarif horaire">40€</td>
-                <td class="reduced" data-label="Après réduction Hexacoop">35€</td>
-              </tr>
-              <tr>
-                <td>8 séances <span class="muted">(valable 2 mois)</span></td>
-                <td data-label="Tarif horaire">37€ / séance</td>
-                <td class="reduced" data-label="Après réduction Hexacoop">32€ / séance</td>
-              </tr>
-              <tr>
-                <td>16 séances <span class="muted">(valable 3 mois)</span><span class="table-tag table-tag-accent">Meilleure valeur</span></td>
-                <td data-label="Tarif horaire">35€ / séance</td>
-                <td class="reduced" data-label="Après réduction Hexacoop">30€ / séance</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="pricing-note">La réduction Hexacoop s'applique aux séances individuelles réalisées en tant que particulier ; nous contacter pour vérifier votre éligibilité.</p>
-      </details>
-
-      <!-- DÉTAIL 2 : ABONNEMENT -->
-      <details class="formula-details" id="detail-abonnement">
-        <summary>2. Formule Abonnement <span class="muted">— dégressif à l'engagement, suivi hebdo</span></summary>
-        <div class="table-wrap">
-          <table class="pricing-table">
-            <thead>
-              <tr>
-                <th>Engagement</th>
-                <th>Tarif / mois</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Sans engagement</td>
-                <td class="provisional" data-label="Tarif / mois">70€ <span class="table-tag table-tag-provisional">Estimé</span></td>
-              </tr>
-              <tr>
-                <td>Trimestriel <span class="muted">(3 mois)</span></td>
-                <td class="provisional" data-label="Tarif / mois">63€ / mois <span class="table-tag table-tag-provisional">Estimé</span></td>
-              </tr>
-              <tr>
-                <td>Semestriel <span class="muted">(6 mois)</span></td>
-                <td class="provisional" data-label="Tarif / mois">56€ / mois <span class="table-tag table-tag-provisional">Estimé</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="pricing-note">Séances + suivi téléphonique hebdomadaire. Tarifs provisoires, à confirmer avec Marvin.</p>
-      </details>
-
-      <!-- DÉTAIL 3 : ABONNEMENT PREMIUM -->
-      <details class="formula-details" id="detail-premium">
-        <summary>3. Formule Abonnement Premium <span class="muted">— dégressif à l'engagement, nutrition &amp; programme ebook</span></summary>
-        <div class="table-wrap">
-          <table class="pricing-table">
-            <thead>
-              <tr>
-                <th>Engagement</th>
-                <th>Tarif / mois</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Sans engagement <span class="muted">(lancement, au lieu de 150€)</span></td>
-                <td class="reduced" data-label="Tarif / mois">100€</td>
-              </tr>
-              <tr>
-                <td>Trimestriel <span class="muted">(3 mois)</span></td>
-                <td class="reduced" data-label="Tarif / mois">90€ / mois</td>
-              </tr>
-              <tr>
-                <td>Semestriel <span class="muted">(6 mois)</span><span class="table-tag table-tag-accent">Meilleure valeur</span></td>
-                <td class="reduced" data-label="Tarif / mois">80€ / mois</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <ul class="ebook-pillars">
-          <li>Programme d'entraînement évolutif chaque mois</li>
-          <li>Conseils nutritionnels adaptés à ton mode de vie</li>
-          <li>Travail de mindset et de motivation</li>
-          <li>Suivi téléphonique chaque semaine</li>
-        </ul>
-        <p class="pricing-note">Prix de lancement (sans engagement) réservé aux 20 premiers inscrits.</p>
-      </details>
+      </div>
 
       <p class="pricing-note">Séances en groupe — sur devis : 5 pers. 25€/pers. · 6 à 9 pers. 20€/pers. · 10 pers. et + 15€/pers. Logistique de salle à part, contactez-moi pour un devis adapté.</p>
     </div>
@@ -452,7 +367,7 @@
   </div>
 </footer>
 
-<script src="js/script.js?v=8"></script>
+<script src="js/script.js?v=9"></script>
 <script src="https://web3forms.com/client/script.js" async defer></script>
 </body>
 </html>

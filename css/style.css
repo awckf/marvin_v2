@@ -293,18 +293,20 @@ p { margin: 0 0 1em; }
 
 .price-ribbon {
   position: absolute;
-  top: 18px;
-  left: -38px;
-  width: 150px;
+  top: 22px;
+  left: -44px;
+  width: 180px;
   transform: rotate(-45deg);
   background: var(--color-accent);
   color: var(--color-bg);
-  font-size: .68rem;
-  font-weight: 800;
+  font-size: .74rem;
+  font-weight: 900;
   text-transform: uppercase;
-  letter-spacing: .04em;
+  letter-spacing: .05em;
   text-align: center;
-  padding: 4px 0;
+  padding: 6px 0;
+  box-shadow: 0 2px 10px rgba(192,255,114,.4);
+  z-index: 2;
 }
 .price-block-lg { margin: 18px 0 20px; }
 .price-block-lg strong.reduced { display: block; font-size: 2.4rem; font-weight: 900; color: var(--color-accent); line-height: 1; }

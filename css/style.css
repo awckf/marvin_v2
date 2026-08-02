@@ -284,23 +284,25 @@ p { margin: 0 0 1em; }
   box-shadow: 0 0 30px rgba(192,255,114,.12), var(--shadow);
 }
 .price-discovery {
-  margin: 24px 0 40px;
+  margin: 24px 0 32px;
+  padding-top: 22px;
+  padding-bottom: 22px;
   transform: none;
 }
 .price-discovery-cta { align-self: center; min-width: 220px; }
-.price-desc { font-size: .9rem; color: var(--color-text-muted); }
-.price-discovery-tag { align-self: center; margin-left: 0; margin-bottom: 14px; }
-.price-block-lg { margin: 18px 0 20px; }
-.price-block-lg strong.reduced { display: block; font-size: 2.4rem; font-weight: 900; color: var(--color-accent); line-height: 1; }
-.price-block-lg small { display: block; margin-top: 8px; font-size: .8rem; color: var(--color-text-muted); }
+.price-desc { font-size: .88rem; color: var(--color-text-muted); margin-bottom: 4px; }
+.price-discovery-tag { align-self: center; margin-left: 0; margin-bottom: 10px; }
+.price-block-lg { margin: 10px 0 14px; }
+.price-block-lg strong.reduced { display: block; font-size: 2.2rem; font-weight: 900; color: var(--color-accent); line-height: 1; }
+.price-block-lg small { display: block; margin-top: 6px; font-size: .78rem; color: var(--color-text-muted); }
 
 .hexacoop-banner {
   position: relative;
   background: var(--color-bg-alt);
   border: 1px solid var(--color-accent);
   border-radius: var(--radius);
-  padding: 32px;
-  margin: 0 0 40px;
+  padding: 24px 28px;
+  margin: 0 0 32px;
   box-shadow: 0 0 30px rgba(192,255,114,.1);
 }
 .hexacoop-headline {
@@ -308,30 +310,30 @@ p { margin: 0 0 1em; }
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 18px;
-  margin-bottom: 18px;
-  padding-bottom: 18px;
+  gap: 14px;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--color-border);
 }
 .hexacoop-percent { margin: 0; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-.hexacoop-percent strong { font-size: 2.6rem; font-weight: 900; color: var(--color-accent); line-height: 1; }
-.hexacoop-percent span { font-size: .9rem; color: var(--color-text-muted); font-weight: 600; }
+.hexacoop-percent strong { font-size: 2.2rem; font-weight: 900; color: var(--color-accent); line-height: 1; }
+.hexacoop-percent span { font-size: .86rem; color: var(--color-text-muted); font-weight: 600; }
 .hexacoop-badge-group { display: flex; align-items: center; gap: 12px; }
 .hexacoop-logo {
-  width: 60px;
+  width: 48px;
   height: auto;
   border-radius: 8px;
   box-shadow: 0 0 16px rgba(192,255,114,.2);
 }
 .table-tag.table-tag-accent { margin-left: 0; }
-.hexacoop-desc { margin: 0 0 22px; color: var(--color-text-muted); font-size: .92rem; }
+.hexacoop-desc { margin: 0 0 14px; color: var(--color-text-muted); font-size: .88rem; }
 .hexacoop-desc a { color: var(--color-accent); font-weight: 600; }
 .hexacoop-desc a:hover { text-decoration: underline; }
 .hexacoop-desc strong { color: var(--color-text); }
 
 .hexacoop-steps-title {
-  margin: 0 0 12px;
-  font-size: .78rem;
+  margin: 0 0 8px;
+  font-size: .74rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: .04em;

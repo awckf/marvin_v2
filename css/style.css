@@ -286,38 +286,11 @@ p { margin: 0 0 1em; }
 .price-discovery {
   max-width: 760px;
   margin: 24px auto 40px;
-  padding-top: 118px;
   transform: none;
 }
 .price-discovery-cta { align-self: center; min-width: 220px; }
 .price-desc { font-size: .9rem; color: var(--color-text-muted); }
-
-.price-ribbon-wrap {
-  position: absolute;
-  top: -25px;
-  left: -25px;
-  width: 160px;
-  height: 160px;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 2;
-}
-.price-ribbon {
-  position: absolute;
-  top: 71px;
-  left: 15px;
-  width: 130px;
-  transform: rotate(-45deg);
-  background: var(--color-accent);
-  color: var(--color-bg);
-  font-size: .6rem;
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: .02em;
-  text-align: center;
-  padding: 4px 0;
-  box-shadow: 0 2px 10px rgba(192,255,114,.4);
-}
+.price-discovery-tag { align-self: center; margin-left: 0; margin-bottom: 14px; }
 .price-block-lg { margin: 18px 0 20px; }
 .price-block-lg strong.reduced { display: block; font-size: 2.4rem; font-weight: 900; color: var(--color-accent); line-height: 1; }
 .price-block-lg small { display: block; margin-top: 8px; font-size: .8rem; color: var(--color-text-muted); }
@@ -440,7 +413,34 @@ p { margin: 0 0 1em; }
   text-align: center;
 }
 .pack-card-highlight { border-color: var(--color-accent); box-shadow: 0 0 30px rgba(192,255,114,.12); }
-.pack-card h3 { font-size: 1.1rem; margin-bottom: 2px; }
+.pack-card h3 { font-size: 1.1rem; margin-bottom: 2px; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.pack-duration {
+  display: inline-block;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  font-size: .68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.group-card {
+  max-width: 620px;
+  margin: 0 auto;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 36px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.group-card h3 { font-size: 1.05rem; margin-bottom: 18px; }
+.group-checks { margin: 0 0 24px; text-align: left; display: inline-block; }
+.group-checks li { display: flex; align-items: flex-start; gap: 10px; font-size: .92rem; color: var(--color-text-muted); margin-bottom: 12px; }
+.group-checks li:last-child { margin-bottom: 0; }
+.group-rates { font-size: .88rem; color: var(--color-text-muted); margin-bottom: 24px; }
 .pack-sub { font-size: .82rem; color: var(--color-text-muted); margin-bottom: 18px; }
 .pack-price { margin: 0; }
 .pack-price strong.reduced { font-size: 2.2rem; font-weight: 900; color: var(--color-accent); line-height: 1; }

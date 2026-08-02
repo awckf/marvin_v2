@@ -292,6 +292,7 @@ p { margin: 0 0 1em; }
 .price-desc { flex-grow: 1; font-size: .9rem; color: var(--color-text-muted); }
 
 .hexacoop-banner {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 28px;
@@ -302,6 +303,28 @@ p { margin: 0 0 1em; }
   margin-bottom: 48px;
   box-shadow: 0 0 30px rgba(192,255,114,.1);
 }
+.hexacoop-stamp {
+  position: absolute;
+  top: -20px;
+  right: 36px;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-9deg);
+  border: 3px dashed var(--color-bg);
+  box-shadow: 0 8px 24px rgba(192,255,114,.4);
+  font-size: 1.3rem;
+  font-weight: 900;
+  line-height: 1;
+  z-index: 1;
+}
+.hexacoop-stamp span { font-size: .48rem; text-transform: uppercase; letter-spacing: .02em; font-weight: 700; margin-top: 3px; max-width: 66px; }
 .hexacoop-logo {
   flex-shrink: 0;
   width: 96px;
@@ -313,6 +336,14 @@ p { margin: 0 0 1em; }
 .hexacoop-text p { margin: 0; color: var(--color-text-muted); font-size: .92rem; }
 .hexacoop-text a { color: var(--color-accent); font-weight: 600; }
 .hexacoop-text a:hover { text-decoration: underline; }
+.hexacoop-steps {
+  margin: 14px 0 0;
+  padding-left: 20px;
+  color: var(--color-text-muted);
+  font-size: .88rem;
+}
+.hexacoop-steps li { margin-bottom: 4px; }
+.hexacoop-steps li::marker { color: var(--color-accent); font-weight: 700; }
 
 .pricing-table-title { font-size: 1.05rem; margin: 40px 0 16px; }
 .table-wrap { overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--radius); }
@@ -524,6 +555,8 @@ fieldset.form-row { border: none; padding: 0; margin: 0; }
   .section { padding: 64px 0; }
   .cards-grid { grid-template-columns: 1fr; }
   .hexacoop-banner { flex-direction: column; text-align: center; }
+  .hexacoop-stamp { width: 72px; height: 72px; font-size: 1.05rem; top: -16px; right: 16px; }
+  .hexacoop-steps { text-align: left; }
 
   .table-wrap { overflow-x: visible; border: none; }
   .pricing-table { min-width: 0; }

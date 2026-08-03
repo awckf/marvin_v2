@@ -476,6 +476,9 @@ p { margin: 0 0 1em; }
 .testimonial-quote { font-size: .98rem; min-height: 12rem; color: var(--color-text); }
 .testimonial-name { font-weight: 800; margin: 0; color: var(--color-accent); }
 .testimonial-context { font-size: .82rem; color: var(--color-text-muted); margin: 0; min-height: 2.6rem; }
+.testimonials-google-link { margin-top: 28px; }
+.testimonials-google-link a { color: var(--color-accent); font-weight: 700; text-decoration: none; }
+.testimonials-google-link a:hover { text-decoration: underline; }
 
 /* Contact */
 .contact-grid {

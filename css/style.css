@@ -277,6 +277,7 @@ p { margin: 0 0 1em; }
   text-align: center;
   overflow: hidden;
 }
+.price-card h3 { font-size: 1.35rem; }
 .price-highlight {
   background: var(--color-bg-raised);
   border-color: var(--color-accent);
@@ -406,7 +407,7 @@ p { margin: 0 0 1em; }
   text-align: center;
 }
 .pack-card-highlight { border-color: var(--color-accent); box-shadow: 0 0 30px rgba(192,255,114,.12); }
-.pack-card h3 { font-size: 1.1rem; margin-bottom: 2px; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.pack-card h3 { font-size: 1.35rem; margin-bottom: 2px; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
 .pack-card h3 .pack-name-accent { color: var(--color-accent); font-weight: 800; }
 .pack-duration {
   display: inline-block;

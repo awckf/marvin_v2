@@ -208,6 +208,10 @@ p { margin: 0 0 1em; }
 .section h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); }
 .section-intro { max-width: 620px; margin: 0 auto 48px; color: var(--color-text-muted); }
 .section > .container > h2.center { max-width: 700px; margin-left: auto; margin-right: auto; }
+#temoignages h2.center { max-width: none; }
+@media (min-width: 641px) {
+  #temoignages h2.center { white-space: nowrap; }
+}
 
 /* About */
 .about-grid {

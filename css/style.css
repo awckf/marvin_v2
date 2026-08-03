@@ -236,6 +236,7 @@ p { margin: 0 0 1em; }
   gap: 28px;
   margin-top: 24px;
 }
+.testimonials-grid { grid-template-columns: repeat(4, 1fr); }
 .card {
   background: var(--color-bg-alt);
   border: 1px solid var(--color-border);

@@ -281,7 +281,7 @@ p { margin: 0 0 1em; }
   text-align: center;
   overflow: hidden;
 }
-.price-card h3 { font-size: 1.35rem; }
+.price-card h3 { font-size: 1.35rem; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
 .price-highlight {
   background: var(--color-bg-raised);
   border-color: var(--color-accent);
@@ -294,7 +294,7 @@ p { margin: 0 0 1em; }
 }
 .price-discovery-cta { align-self: center; min-width: 220px; }
 .price-desc { font-size: .9rem; color: var(--color-text-muted); }
-.price-discovery-tag { align-self: center; margin-left: 0; margin-bottom: 14px; }
+.price-discovery-tag { margin-left: 0; }
 .price-block-lg { margin: 18px 0 20px; }
 .price-block-lg strong.reduced { display: block; font-size: 2.4rem; font-weight: 900; color: var(--color-accent); line-height: 1; }
 .price-block-lg small { display: block; margin-top: 8px; font-size: .8rem; color: var(--color-text-muted); }

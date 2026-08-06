@@ -12,6 +12,7 @@
   --color-accent-soft: rgba(192, 255, 114, 0.15);
   --color-accent-dark: #2E4D1F;
   --color-provisional: #F0A93E;
+  --color-danger: #E5645A;
   --color-border: rgba(192, 255, 114, 0.18);
 
   --font-base: 'Raleway', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -540,6 +541,11 @@ p { margin: 0 0 1em; }
 }
 fieldset.form-row { border: none; padding: 0; margin: 0; }
 .radio-label { display: flex; align-items: center; gap: 8px; font-weight: 500; font-size: .9rem; margin-top: 6px; color: var(--color-text-muted); }
+.form-status { margin: 0; font-size: .92rem; font-weight: 600; min-height: 1.2em; }
+.form-status:empty { display: none; }
+.form-status.is-pending { color: var(--color-text-muted); }
+.form-status.is-success { color: var(--color-accent); }
+.form-status.is-error { color: var(--color-danger); }
 
 /* ==========================================================================
    Footer

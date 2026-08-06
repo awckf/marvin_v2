@@ -38,7 +38,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Raleway:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="css/style.css?v=58">
+<link rel="stylesheet" href="css/style.css?v=59">
 </head>
 <body>
 
@@ -320,8 +320,7 @@
         <p class="contact-zone">Interventions à Tours et alentours (Indre-et-Loire) — en extérieur, à domicile ou en salle selon la formule.</p>
       </div>
 
-      <form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
-        <!-- TODO: remplacer par votre clé d'accès Web3Forms (gratuite sur web3forms.com) -->
+      <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="85ec5c04-b9ce-4588-a3f2-e7481fbf0ed9">
         <input type="hidden" name="subject" value="Nouvelle demande — Marvin Coaching">
         <input type="checkbox" name="botcheck" class="hidden-field" style="display:none">
@@ -358,6 +357,8 @@
 
         <div class="h-captcha" data-captcha="true" data-hl="fr"></div>
 
+        <p id="formStatus" class="form-status" role="status" aria-live="polite"></p>
+
         <button type="submit" class="btn btn-accent btn-block">Envoyer ma demande</button>
       </form>
     </div>
@@ -391,7 +392,7 @@
   </div>
 </footer>
 
-<script src="js/script.js?v=56"></script>
+<script src="js/script.js?v=57"></script>
 <script src="https://web3forms.com/client/script.js" async defer></script>
 </body>
 </html>

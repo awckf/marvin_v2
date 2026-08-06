@@ -44,3 +44,45 @@ document.querySelectorAll('.cta-premium').forEach((btn) => {
     if (radio) radio.checked = true;
   });
 });
+
+// Contact form: submit via fetch, show a French status message instead of leaving the page
+const contactForm = document.getElementById('contactForm');
+const formStatus = document.getElementById('formStatus');
+
+if (contactForm && formStatus) {
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    formStatus.textContent = 'Envoi en cours...';
+    formStatus.className = 'form-status is-pending';
+    if (submitBtn) submitBtn.disabled = true;
+
+    fetch(contactForm.action, {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+      body: new FormData(contactForm),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.success) {
+          contactForm.reset();
+          if (window.hcaptcha) window.hcaptcha.reset();
+          formStatus.textContent = 'Merci ! Votre demande a bien été envoyée, je vous réponds rapidement.';
+          formStatus.className = 'form-status is-success';
+        } else {
+          if (window.hcaptcha) window.hcaptcha.reset();
+          formStatus.textContent = "Une erreur est survenue lors de l'envoi. Réessayez, ou contactez-moi directement par WhatsApp ou email.";
+          formStatus.className = 'form-status is-error';
+        }
+      })
+      .catch(() => {
+        if (window.hcaptcha) window.hcaptcha.reset();
+        formStatus.textContent = "Une erreur est survenue lors de l'envoi. Réessayez, ou contactez-moi directement par WhatsApp ou email.";
+        formStatus.className = 'form-status is-error';
+      })
+      .finally(() => {
+        if (submitBtn) submitBtn.disabled = false;
+      });
+  });
+}

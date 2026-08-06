@@ -522,6 +522,8 @@ p { margin: 0 0 1em; }
 }
 .form-row { display: flex; flex-direction: column; gap: 6px; }
 .form-row label, .form-row legend { font-weight: 700; font-size: .9rem; color: var(--color-text); }
+.required-mark { color: var(--color-accent); font-weight: 800; }
+.form-required-note { margin: -8px 0 0; font-size: .8rem; color: var(--color-text-muted); }
 .form-row input[type="text"],
 .form-row input[type="email"],
 .form-row input[type="tel"],

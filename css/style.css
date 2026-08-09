@@ -221,6 +221,64 @@ p { margin: 0 0 1em; }
    ========================================================================== */
 .section { padding: 96px 0; background: var(--color-bg); }
 .section-alt { background: var(--color-bg-alt); }
+.section-light { background: var(--color-text); color: var(--color-bg); }
+.section-light .eyebrow { color: var(--color-accent-dark); }
+.section-light h2, .section-light h3 { color: var(--color-bg); }
+.section-light .testimonial-card {
+  background: #FFFFFF;
+  border-color: rgba(13, 15, 10, .1);
+  box-shadow: 0 4px 20px rgba(13, 15, 10, .06);
+}
+.section-light .testimonial-quote { color: var(--color-bg); }
+.section-light .testimonial-name { color: var(--color-accent-dark); }
+.section-light .testimonial-context { color: rgba(13, 15, 10, .6); }
+.section-light .testimonials-google-link a { color: var(--color-accent-dark); }
+.section-light .contact-intro p,
+.section-light .contact-zone { color: rgba(13, 15, 10, .65); }
+.section-light .contact-form {
+  background: #FFFFFF;
+  border-color: rgba(13, 15, 10, .1);
+  box-shadow: 0 4px 20px rgba(13, 15, 10, .06);
+}
+.section-light .form-row label,
+.section-light .form-row legend { color: var(--color-bg); }
+.section-light .form-row input[type="text"],
+.section-light .form-row input[type="email"],
+.section-light .form-row input[type="tel"],
+.section-light .form-row textarea {
+  background: var(--color-text);
+  border-color: rgba(13, 15, 10, .15);
+  color: var(--color-bg);
+}
+.section-light .form-row input::placeholder,
+.section-light .form-row textarea::placeholder { color: rgba(13, 15, 10, .4); }
+.section-light .radio-label { color: rgba(13, 15, 10, .65); }
+.section-light .form-required-note { color: rgba(13, 15, 10, .5); }
+.section-light .required-mark { color: var(--color-accent-dark); }
+.section-light .btn-outline { border-color: var(--color-accent-dark); color: var(--color-bg); }
+.section-light .btn-outline:hover { background: var(--color-accent-dark); color: var(--color-text); }
+.section-light .form-status.is-success { color: var(--color-accent-dark); }
+.section-light .form-status.is-pending { color: rgba(13, 15, 10, .5); }
+.section-light .group-card {
+  background: #FFFFFF;
+  border-color: rgba(13, 15, 10, .1);
+  box-shadow: 0 4px 20px rgba(13, 15, 10, .08);
+}
+.section-light .group-checks li,
+.section-light .group-rates { color: rgba(13, 15, 10, .65); }
+.section-light .badges li {
+  background: #FFFFFF;
+  border-color: rgba(13, 15, 10, .1);
+  color: var(--color-accent-dark);
+}
+.section-light .section-intro { color: rgba(13, 15, 10, .6); }
+.section-light .card {
+  background: #FFFFFF;
+  border-color: rgba(13, 15, 10, .1);
+  box-shadow: 0 4px 20px rgba(13, 15, 10, .06);
+}
+.section-light .card-body p,
+.section-light .card ul li { color: rgba(13, 15, 10, .65); }
 .section h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); }
 .section-intro { max-width: 620px; margin: 0 auto 48px; color: var(--color-text-muted); }
 .section > .container > h2.center { max-width: 700px; margin-left: auto; margin-right: auto; }
@@ -308,12 +366,33 @@ p { margin: 0 0 1em; }
   margin: 24px 0 40px;
   transform: none;
 }
-.price-discovery-cta { align-self: center; min-width: 220px; }
+.price-discovery-cta {
+  align-self: center;
+  min-width: 220px;
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: var(--color-bg);
+}
+.price-discovery-cta:hover {
+  background: var(--color-bg-raised);
+  color: #FFFFFF;
+  box-shadow: 0 0 22px rgba(255,255,255,.25);
+}
 .price-desc { font-size: .9rem; color: var(--color-text-muted); }
 .price-discovery-tag { margin-left: 0; }
 .price-block-lg { margin: 18px 0 20px; }
 .price-block-lg strong.reduced { display: block; font-size: 2.4rem; font-weight: 900; color: var(--color-accent); line-height: 1; }
 .price-block-lg small { display: block; margin-top: 8px; font-size: .8rem; color: var(--color-text-muted); }
+
+.spotlight-light {
+  background: #FFFFFF;
+  color: var(--color-bg);
+  box-shadow: 0 4px 24px rgba(13, 15, 10, .1);
+}
+.spotlight-light h3 { color: var(--color-bg); }
+.spotlight-light .price-desc { color: rgba(13, 15, 10, .65); }
+.spotlight-light .price-block-lg strong.reduced { color: var(--color-accent-dark); }
+.spotlight-light .price-block-lg small { color: rgba(13, 15, 10, .55); }
 
 .hexacoop-banner {
   position: relative;
@@ -356,7 +435,7 @@ p { margin: 0 0 1em; }
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: .04em;
-  color: var(--color-accent);
+  color: var(--color-text);
 }
 
 .hexacoop-steps {

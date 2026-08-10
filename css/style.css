@@ -230,7 +230,7 @@ p { margin: 0 0 1em; }
   box-shadow: 0 4px 20px rgba(13, 15, 10, .06);
 }
 .section-light .testimonial-quote { color: var(--color-bg); }
-.section-light .testimonial-name { color: var(--color-accent-dark); }
+.section-light .testimonial-name { color: var(--color-bg); }
 .section-light .testimonial-context { color: rgba(13, 15, 10, .6); }
 .section-light .testimonials-google-link a { color: var(--color-accent-dark); }
 .section-light .contact-intro p,

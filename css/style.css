@@ -212,7 +212,7 @@ p { margin: 0 0 1em; }
   font-weight: 700;
   margin-bottom: 4px;
 }
-.eyebrow.center, h2.center, .section-intro.center { text-align: center; }
+.eyebrow.center, h2.center, .section-intro.center, .tarifs-note.center { text-align: center; }
 .eyebrow.center { display: block; }
 .hero h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); }
 .hero-sub { font-size: 1.1rem; max-width: 560px; color: var(--color-text-muted); margin-bottom: 28px; }
@@ -282,6 +282,9 @@ p { margin: 0 0 1em; }
 .section-light .card ul li { color: rgba(13, 15, 10, .65); }
 .section h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); }
 .section-intro { max-width: 620px; margin: 0 auto 48px; color: var(--color-text-muted); }
+.section-intro + .tarifs-note { margin-top: -36px; }
+.tarifs-note { margin: 0 auto 40px; }
+.tarifs-note .table-tag { margin-left: 0; font-size: .75rem; padding: 5px 14px; }
 .section > .container > h2.center { max-width: 700px; margin-left: auto; margin-right: auto; }
 #temoignages h2.center { max-width: none; }
 @media (min-width: 641px) {
@@ -295,7 +298,7 @@ p { margin: 0 0 1em; }
   gap: 56px;
   align-items: center;
 }
-.about-media img { border-radius: var(--radius); box-shadow: var(--shadow); aspect-ratio: 4/5; object-fit: cover; background: var(--color-bg-alt); }
+.about-media img { display: block; width: 90%; margin: 0 auto; border-radius: var(--radius); box-shadow: var(--shadow); aspect-ratio: 4/5; object-fit: cover; background: var(--color-bg-alt); }
 .about-text p { color: var(--color-text-muted); }
 .badges { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 .badges li {
@@ -373,8 +376,8 @@ p { margin: 0 0 1em; }
 }
 .price-desc { font-size: .9rem; color: var(--color-text-muted); }
 .price-discovery-tag { margin-left: 0; }
-.price-block-lg { margin: 18px 0 20px; }
-.price-block-lg strong.reduced { display: block; font-size: 2.4rem; font-weight: 900; color: var(--color-accent); line-height: 1; }
+.price-block-lg { margin: 18px 0 20px; white-space: nowrap; }
+.price-block-lg strong.reduced { font-size: 2.4rem; font-weight: 900; color: var(--color-accent); line-height: 1; }
 .price-block-lg small { display: block; margin-top: 8px; font-size: .8rem; color: var(--color-text-muted); }
 
 .spotlight-light {
@@ -474,6 +477,7 @@ p { margin: 0 0 1em; }
 }
 .table-tag-accent { background: var(--color-accent); color: var(--color-bg); }
 .table-tag-provisional { background: transparent; border: 1px solid var(--color-provisional); color: var(--color-provisional); }
+.table-tag-white { background: transparent; border: 1px solid var(--color-text); color: var(--color-text); }
 
 .pricing-note {
   text-align: center;
@@ -529,9 +533,9 @@ p { margin: 0 0 1em; }
 .group-checks li:last-child { margin-bottom: 0; }
 .group-rates { font-size: .88rem; color: var(--color-text-muted); margin-bottom: 24px; }
 .pack-sub { font-size: .82rem; color: var(--color-text-muted); margin-bottom: 18px; }
-.pack-price { margin: 0; }
+.pack-price { margin: 0; white-space: nowrap; }
 .pack-price strong.reduced { font-size: 2.2rem; font-weight: 900; color: var(--color-accent); line-height: 1; }
-.pack-unit { font-size: .78rem; color: var(--color-text-muted); margin-left: 4px; }
+.pack-unit { font-size: .78rem; color: var(--color-text-muted); margin-left: 4px; white-space: nowrap; }
 .pack-caption { display: block; font-size: .92rem; color: var(--color-text); margin-top: 8px; }
 .pack-caption strong { color: var(--color-accent); font-weight: 800; }
 .pack-caption .dim { display: block; margin-top: 3px; font-size: .72rem; color: var(--color-text-muted); font-weight: 400; }

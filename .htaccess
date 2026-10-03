@@ -1,13 +1,13 @@
 RewriteEngine On
 
+# /index.html -> / (en premier : mène directement à l'adresse finale)
+RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
+RewriteRule ^index\.html$ https://marvincoaching.com/ [L,R=301]
+
 # HTTP -> HTTPS et www -> domaine nu, en une seule redirection
 RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://marvincoaching.com%{REQUEST_URI} [L,R=301]
-
-# /index.html -> /
-RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
-RewriteRule ^index\.html$ https://marvincoaching.com/ [L,R=301]
 
 # Cache navigateur
 <IfModule mod_expires.c>

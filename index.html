@@ -4,15 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Coach sportif Tours – Fitness, Musculation & Self-Défense | Marvin Coaching</title>
+<title>Coach sportif à Tours – Fitness, Musculation, Self-Défense</title>
 <meta name="description" content="Coach sportif à Tours : fitness, musculation et self-défense. Séance découverte, coaching individuel ou à domicile en Indre-et-Loire.">
 <link rel="canonical" href="https://marvincoaching.com/">
 
 <!-- Geo / SEO local -->
 <meta name="geo.placename" content="Tours">
 <meta name="geo.region" content="FR-37">
-<meta name="geo.position" content="47.394;0.684">
-<meta name="ICBM" content="47.394, 0.684">
+<meta name="geo.position" content="47.405;0.600">
+<meta name="ICBM" content="47.405, 0.600">
 <meta name="robots" content="index,follow">
 
 <!-- Open Graph -->
@@ -36,26 +36,60 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  "@type": "SportsActivityLocation",
   "name": "Marvin Coaching",
-  "description": "Coach sportif certifié CQP à Tours, spécialisé en fitness et self-défense.",
+  "description": "Coach sportif certifié CQP à Tours : fitness, musculation et self-défense, en individuel ou à domicile.",
   "image": "https://marvincoaching.com/images/og-image.jpg",
   "url": "https://marvincoaching.com/",
   "telephone": "+33685276603",
   "email": "marvin.coaching.37@gmail.com",
+  "priceRange": "15€ – 70€",
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "opens": "09:00",
+    "closes": "20:00"
+  },
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Fondettes",
     "postalCode": "37230",
+    "addressRegion": "Indre-et-Loire",
     "addressCountry": "FR"
   },
   "geo": {
     "@type": "GeoCoordinates",
-    "latitude": 47.394,
-    "longitude": 0.684
+    "latitude": 47.405,
+    "longitude": 0.600
   },
-  "areaServed": "Tours et Indre-et-Loire",
+  "areaServed": [
+    { "@type": "City", "name": "Tours" },
+    { "@type": "City", "name": "Fondettes" },
+    { "@type": "City", "name": "Saint-Cyr-sur-Loire" },
+    { "@type": "City", "name": "Joué-lès-Tours" },
+    { "@type": "City", "name": "La Riche" },
+    { "@type": "City", "name": "Saint-Avertin" },
+    { "@type": "City", "name": "Chambray-lès-Tours" },
+    { "@type": "City", "name": "Rochecorbon" }
+  ],
+  "founder": {
+    "@type": "Person",
+    "name": "Marvin Steinmetz",
+    "jobTitle": "Coach sportif",
+    "hasCredential": "CQP Instructeur Fitness, option Musculation Personal Trainer"
+  },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Formules de coaching",
+    "itemListElement": [
+      { "@type": "Offer", "name": "Séance découverte", "price": "30", "priceCurrency": "EUR" },
+      { "@type": "Offer", "name": "Séance individuelle à l'unité", "price": "70", "priceCurrency": "EUR" },
+      { "@type": "Offer", "name": "Pack Séance – 15 séances sur 3 mois", "price": "900", "priceCurrency": "EUR" },
+      { "@type": "Offer", "name": "Pack Premium – 48 séances sur 6 mois", "price": "2400", "priceCurrency": "EUR" }
+    ]
+  },
   "sameAs": [
+    "https://www.google.com/maps?cid=698868583660956273",
     "https://www.instagram.com/marvin.coaching.37",
     "https://www.facebook.com/Marvin.coaching.37"
   ]
@@ -67,16 +101,19 @@
 <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
 <link rel="icon" href="images/favicon.ico" type="image/x-icon">
 
+<link rel="preload" as="image" type="image/webp" href="images/hero-marvin-mobile.webp?v=1" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="images/hero-marvin.webp?v=1" media="not all and (max-aspect-ratio: 1/1)" fetchpriority="high">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Raleway:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="css/style.css?v=89">
-<link rel="preload" as="image" href="images/hero-marvin.jpg">
+<link rel="stylesheet" href="css/style.css?v=91">
+<noscript><style>.reveal { opacity: 1; transform: none; } .nav-toggle { display: none !important; } .contact-form noscript a { text-decoration: underline; }</style></noscript>
 </head>
 <body>
 
-<a class="skip-link" href="#contact">Aller au contenu principal</a>
+<a class="skip-link" href="#contenu">Aller au contenu principal</a>
 
 <!-- ===== HEADER ===== -->
 <header class="site-header">
@@ -98,17 +135,23 @@
   </div>
 </header>
 
-<main>
+<main id="contenu">
 
   <!-- ===== HERO ===== -->
   <section id="accueil" class="hero">
     <div class="hero-media">
-      <img src="images/hero-marvin.jpg" alt="Marvin, coach sportif à Tours, en séance d'entraînement" class="hero-img" width="1920" height="800">
+      <picture>
+        <source media="(max-aspect-ratio: 1/1)" type="image/webp" srcset="images/hero-marvin-mobile.webp?v=1">
+        <source type="image/webp" srcset="images/hero-marvin.webp?v=1">
+        <img src="images/hero-marvin.jpg?v=1" alt="Marvin, coach sportif à Tours, en séance d'entraînement" class="hero-img" width="1920" height="800" fetchpriority="high">
+      </picture>
     </div>
     <div class="hero-overlay"></div>
     <div class="container hero-content">
-      <p class="eyebrow hero-script">Coach sportif à Tours</p>
-      <h1>Fitness, Musculation &amp; Self-Défense</h1>
+      <h1>
+        <span class="eyebrow hero-script">Coach sportif à Tours</span>
+        <span class="hero-title">Fitness, Musculation &amp; Self-Défense</span>
+      </h1>
       <p class="hero-sub">Un accompagnement sur-mesure avec un coach certifié, individuel ou à domicile, pour progresser à votre rythme.</p>
       <a href="#contact" class="btn btn-accent btn-lg">Réserver ma séance découverte</a>
     </div>
@@ -118,7 +161,10 @@
   <section id="apropos" class="section">
     <div class="container about-grid reveal">
       <div class="about-media">
-        <img src="images/marvin-portrait.jpg" alt="Portrait de Marvin, coach sportif" loading="lazy" width="866" height="866">
+        <picture>
+          <source type="image/webp" srcset="images/marvin-portrait-480.webp?v=1 480w, images/marvin-portrait.webp?v=1 866w" sizes="(max-width: 900px) 85vw, 415px">
+          <img src="images/marvin-portrait.jpg?v=1" alt="Portrait de Marvin, coach sportif" loading="lazy" width="866" height="866">
+        </picture>
       </div>
       <div class="about-text">
         <p class="eyebrow">À propos</p>
@@ -145,7 +191,10 @@
       <div class="cards-grid">
         <article class="card">
           <div class="card-image">
-            <img src="images/specialite-fitness.jpeg" alt="Séance de remise en forme avec Marvin, coach sportif à Tours" loading="lazy" width="1200" height="800">
+            <picture>
+              <source type="image/webp" srcset="images/specialite-fitness-600.webp?v=1 600w, images/specialite-fitness-900.webp?v=1 900w, images/specialite-fitness.webp?v=1 1200w" sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 361px">
+              <img src="images/specialite-fitness.jpeg?v=1" alt="Séance de remise en forme avec Marvin, coach sportif à Tours" loading="lazy" width="1200" height="800">
+            </picture>
           </div>
           <div class="card-body">
             <h3>Fitness &amp; Remise en forme</h3>
@@ -160,7 +209,10 @@
 
         <article class="card">
           <div class="card-image">
-            <img src="images/specialite-musculation.jpg" alt="Séance de musculation avec Marvin, coach sportif à Tours" loading="lazy" width="1200" height="675">
+            <picture>
+              <source type="image/webp" srcset="images/specialite-musculation-600.webp?v=1 600w, images/specialite-musculation-900.webp?v=1 900w, images/specialite-musculation.webp?v=1 1200w" sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 361px">
+              <img src="images/specialite-musculation.jpg?v=1" alt="Séance de musculation avec Marvin, coach sportif à Tours" loading="lazy" width="1200" height="675">
+            </picture>
           </div>
           <div class="card-body">
             <h3>Musculation</h3>
@@ -175,7 +227,10 @@
 
         <article class="card">
           <div class="card-image">
-            <img src="images/specialite-selfdefense.jpeg" alt="Séance de self-défense avec Marvin, coach sportif à Tours" loading="lazy" width="1200" height="800">
+            <picture>
+              <source type="image/webp" srcset="images/specialite-selfdefense-600.webp?v=1 600w, images/specialite-selfdefense-900.webp?v=1 900w, images/specialite-selfdefense.webp?v=1 1200w" sizes="(max-width: 640px) 100vw, (max-width: 900px) 50vw, 361px">
+              <img src="images/specialite-selfdefense.jpeg?v=1" alt="Séance de self-défense avec Marvin, coach sportif à Tours" loading="lazy" width="1200" height="800">
+            </picture>
           </div>
           <div class="card-body">
             <h3>Self-Défense</h3>
@@ -203,7 +258,7 @@
         <div class="hexacoop-headline">
           <p class="hexacoop-percent"><strong>50%</strong><span>de crédit d'impôt immédiat</span></p>
           <div class="hexacoop-badge-group">
-            <img src="images/hexacoop-logo.png" alt="Logo Hexa-coop" class="hexacoop-logo" width="150" height="100">
+            <img src="images/hexacoop-logo.png?v=1" alt="Logo Hexa-coop" class="hexacoop-logo" width="150" height="100">
             <span class="table-tag table-tag-accent">Dispositif Urssaf &amp; DGFiP</span>
           </div>
         </div>
@@ -357,6 +412,7 @@
       </div>
 
       <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+        <noscript><p class="form-status is-error">Le formulaire nécessite JavaScript. Contactez-moi directement par <a href="https://wa.me/33685276603">WhatsApp</a> ou par <a href="mailto:marvin.coaching.37@gmail.com">email</a>.</p></noscript>
         <input type="hidden" name="access_key" value="85ec5c04-b9ce-4588-a3f2-e7481fbf0ed9">
         <input type="hidden" name="subject" value="Nouvelle demande — Marvin Coaching">
         <input type="checkbox" name="botcheck" class="hidden-field" style="display:none">
@@ -408,7 +464,7 @@
 <!-- ===== FOOTER ===== -->
 <footer class="site-footer">
   <div class="container footer-row">
-    <p>&copy; <span id="year"></span> Marvin Coaching. Tous droits réservés.</p>
+    <p>&copy; <span id="year">2026</span> Marvin Coaching. Tous droits réservés.</p>
 
     <div class="footer-icons">
       <a href="mailto:marvin.coaching.37@gmail.com" aria-label="Email" title="Email">

@@ -182,14 +182,14 @@ p { margin: 0 0 1em; }
 }
 .hero-content { position: relative; z-index: 1; max-width: 720px; }
 .hero-content .hero-script,
-.hero-content h1,
+.hero-content .hero-title,
 .hero-content .hero-sub,
 .hero-content .btn {
   opacity: 0;
   animation: heroFadeInUp 1.1s ease-out forwards;
 }
 .hero-content .hero-script { animation-delay: .3s; }
-.hero-content h1 { animation-delay: .7s; }
+.hero-content .hero-title { animation-delay: .7s; }
 .hero-content .hero-sub { animation-delay: 1.2s; }
 .hero-content .btn { animation-delay: 1.7s; }
 @keyframes heroFadeInUp {
@@ -210,11 +210,13 @@ p { margin: 0 0 1em; }
   letter-spacing: .01em;
   font-size: clamp(2.4rem, 5vw, 3.4rem);
   font-weight: 700;
+  line-height: 1.6;
   margin-bottom: 4px;
 }
 .eyebrow.center, h2.center, .section-intro.center, .tarifs-note.center { text-align: center; }
 .eyebrow.center { display: block; }
 .hero h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); }
+.hero h1 span { display: block; }
 .hero-sub { font-size: 1.1rem; max-width: 560px; color: var(--color-text-muted); margin-bottom: 28px; }
 
 /* ==========================================================================
@@ -713,4 +715,14 @@ fieldset.form-row { border: none; padding: 0; margin: 0; }
   .hexacoop-steps { grid-template-columns: 1fr; }
   .price-block-lg strong.reduced { font-size: 2rem; }
   .hero { min-height: 100vh; text-align: left; }
+}
+
+/* Accessibilité : pas d'animation si le visiteur a demandé à les réduire */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .hero-content .hero-script,
+  .hero-content .hero-title,
+  .hero-content .hero-sub,
+  .hero-content .btn { opacity: 1; animation: none; }
 }

@@ -21,6 +21,10 @@
   padding: 7px 48px 10px;
 }
 .fete-bar[hidden] { display: none; }
+/* Collé en haut de l'écran ; l'en-tête (sticky lui aussi) se place juste dessous */
+.fete-bar-on .fete-bar { position: sticky; top: 0; }
+.fete-bar-on .site-header { top: var(--fete-h, 0px); }
+.fete-bar-on { scroll-padding-top: var(--fete-h, 0px); }
 /* ----- Trait du bas : 5 styles (data-trait) ----- */
 .fete-bar::after { content: ""; position: absolute; left: 0; right: 0; pointer-events: none; }
 /* rayures « sucre d'orge » */
@@ -116,6 +120,18 @@
   .fete-title { font-size: 1.15rem; }
   .fete-cta { font-size: .76rem; padding: 4px 16px; }
   .fete-bar-close { top: 6px; transform: none; }
+}
+/* Téléphone, après défilement : une seule ligne (icône, titre, bouton) */
+@media (max-width: 760px) {
+  .fete-bar-compact .fete-bar { padding-top: 5px; padding-bottom: 8px; }
+  .fete-bar-compact .fete-bar p { flex-direction: row; gap: 9px; }
+  .fete-bar-compact .fete-msg-court,
+  .fete-bar-compact .fete-count { display: none; }
+  .fete-bar-compact .fete-title { font-size: 1.05rem; }
+  .fete-bar-compact .fete-bar-close { top: 50%; transform: translateY(-50%); }
+}
+@media (max-width: 360px) {
+  .fete-bar-compact .fete-ico { display: none; }
 }
 
 /* ----- Couleurs et motifs par thème ----- */

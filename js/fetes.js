@@ -160,8 +160,25 @@ var FETE = { theme: 'noel', jusquau: '2026-12-24' };
     bar.setAttribute('data-trait', ft ? ft[1] : (theme.trait || 'rayures'));
     bar.hidden = false;
     if (bar.getAttribute('data-trait') === 'fanions') fanions(bar);
+    // Bandeau collé en haut avec l'en-tête : sa hauteur (--fete-h) décale l'en-tête et les ancres
+    var root = document.documentElement;
+    root.classList.add('fete-bar-on');
+    var hauteur = function () { root.style.setProperty('--fete-h', (bar.hidden ? 0 : bar.offsetHeight) + 'px'); };
+    hauteur();
+    if ('ResizeObserver' in window) new ResizeObserver(hauteur).observe(bar);
+    else window.addEventListener('resize', hauteur);
+    // Téléphone : version compacte sur une ligne dès qu'on a défilé (seuils écartés pour éviter le clignotement)
+    var compact = function () {
+      var y = window.scrollY || window.pageYOffset;
+      if (y > 120) root.classList.add('fete-bar-compact');
+      else if (y < 30) root.classList.remove('fete-bar-compact');
+    };
+    window.addEventListener('scroll', compact, { passive: true });
+    compact();
     bar.querySelector('.fete-bar-close').addEventListener('click', function () {
       bar.hidden = true;
+      root.classList.remove('fete-bar-on', 'fete-bar-compact');
+      root.style.setProperty('--fete-h', '0px');
       try { localStorage.setItem(key, '1'); } catch (e) {}
     });
   }

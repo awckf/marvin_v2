@@ -171,15 +171,18 @@ var FETE = { theme: 'noel', jusquau: '2026-12-24' };
     // Bandeau collé en haut avec l'en-tête : sa hauteur (--fete-h) décale l'en-tête et les ancres
     var root = document.documentElement;
     root.classList.add('fete-bar-on');
-    var hauteur = function () { root.style.setProperty('--fete-h', (bar.hidden ? 0 : bar.offsetHeight) + 'px'); };
+    // hauteur exacte (décimales comprises) : un arrondi laissait un liseré entre bandeau et en-tête
+    var hauteur = function () { root.style.setProperty('--fete-h', (bar.hidden ? 0 : bar.getBoundingClientRect().height) + 'px'); };
     hauteur();
     if ('ResizeObserver' in window) new ResizeObserver(hauteur).observe(bar);
     else window.addEventListener('resize', hauteur);
     // Téléphone : version compacte sur une ligne dès qu'on a défilé (seuils écartés pour éviter le clignotement)
     var compact = function () {
       var y = window.scrollY || window.pageYOffset;
+      var avant = root.classList.contains('fete-bar-compact');
       if (y > 120) root.classList.add('fete-bar-compact');
       else if (y < 30) root.classList.remove('fete-bar-compact');
+      if (avant !== root.classList.contains('fete-bar-compact')) hauteur(); // tout de suite, sans attendre l'observateur
     };
     window.addEventListener('scroll', compact, { passive: true });
     compact();

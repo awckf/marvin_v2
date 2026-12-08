@@ -23,7 +23,8 @@
 .fete-bar[hidden] { display: none; }
 /* Collé en haut de l'écran ; l'en-tête (sticky lui aussi) se place juste dessous */
 .fete-bar-on .fete-bar { position: sticky; top: 0; }
-.fete-bar-on .site-header { top: var(--fete-h, 0px); }
+/* l'en-tête remonte d'1px sous le bandeau (qui passe devant) : aucun interstice possible */
+.fete-bar-on .site-header { top: calc(var(--fete-h, 0px) - 1px); }
 .fete-bar-on { scroll-padding-top: var(--fete-h, 0px); }
 /* ----- Trait du bas : 5 styles (data-trait) ----- */
 .fete-bar::after { content: ""; position: absolute; left: 0; right: 0; pointer-events: none; }

@@ -327,16 +327,22 @@ var FETE = { theme: 'noel', jusquau: '2026-12-24' };
       form.classList.remove('fete-form-flash'); void form.offsetWidth; form.classList.add('fete-form-flash');
     });
 
-    // Bouton du bandeau : mène à la carte décorée (prix de la fête, idée cadeau), centrée à l'écran
+    // Bouton du bandeau : mène au début des tarifs (séance découverte en haut, cartes décorées dessous),
+    // juste sous le bandeau et l'en-tête ; halo sur la carte qui porte le prix de la fête
     var cta = document.querySelector('.fete-cta');
-    if (cta && carte) {
-      carte.id = carte.id || 'carte-cadeau';
-      cta.setAttribute('href', '#' + carte.id);
+    var cible = document.querySelector('.price-discovery') || carte;
+    if (cta && cible) {
+      cible.id = cible.id || 'decouverte';
+      cta.setAttribute('href', '#' + cible.id);
       cta.addEventListener('click', function (e) {
         e.preventDefault();
         var doux = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        carte.scrollIntoView({ block: 'center', behavior: doux ? 'smooth' : 'auto' });
-        carte.classList.remove('fete-carte-flash'); void carte.offsetWidth; carte.classList.add('fete-carte-flash');
+        var bar = document.getElementById('feteBar'), tete = document.querySelector('.site-header');
+        var haut = (bar && !bar.hidden ? bar.offsetHeight : 0) + (tete ? tete.offsetHeight : 0) + 16;
+        // position sans l'animation d'apparition (.reveal décale la carte tant qu'elle n'est pas visible)
+        var y = 0; for (var el = cible; el; el = el.offsetParent) y += el.offsetTop;
+        window.scrollTo({ top: y - haut, behavior: doux ? 'smooth' : 'auto' });
+        if (carte) { carte.classList.remove('fete-carte-flash'); void carte.offsetWidth; carte.classList.add('fete-carte-flash'); }
       });
     }
   }

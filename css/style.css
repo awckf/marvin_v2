@@ -89,7 +89,7 @@ p { margin: 0 0 1em; }
 .btn-whatsapp { background: transparent; color: var(--color-text); border-color: var(--color-accent); }
 .btn-whatsapp svg { color: #25D366; }
 .btn-whatsapp:hover { background: var(--color-accent); color: var(--color-bg); }
-.btn-lg { padding: 14px 34px; font-size: 1.05rem; }
+.btn-lg { padding: 13px 34px; font-size: 1.05rem; line-height: 1.45; }
 .btn-block { width: 100%; }
 
 /* ==========================================================================
@@ -132,7 +132,8 @@ p { margin: 0 0 1em; }
 .nav-cta {
   background: var(--color-accent);
   color: var(--color-bg) !important;
-  padding: 8px 19px;
+  padding: 8px 18px;
+  line-height: 1.2;
   border-radius: 999px;
 }
 .nav-cta:hover { background: var(--color-bg-raised); color: var(--color-accent) !important; }
@@ -752,7 +753,7 @@ fieldset.form-row { border: none; padding: 0; margin: 0; }
 
 /* Petits téléphones (iPhone mini, 360px…) : le bouton du hero tient sur une ligne */
 @media (max-width: 400px) {
-  .hero .btn-lg { padding: 14px 22px; font-size: clamp(.8rem, 4.2vw, 1.05rem); white-space: nowrap; }
+  .hero .btn-lg { padding: 13px 22px; font-size: clamp(.8rem, 4.2vw, 1.05rem); white-space: nowrap; }
 }
 
 /* Très petits téléphones : le captcha (largeur fixe ~300px) est réduit pour tenir */

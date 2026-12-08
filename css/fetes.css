@@ -320,6 +320,20 @@
 @media (max-width: 380px) { .fete-ruban { font-size: .76rem; padding: 5px 12px; } }
 @media (prefers-reduced-motion: reduce) { .fete-form-flash { animation: none; } }
 
+/* ----- Prix exceptionnel de la fête (ancien prix barré) ----- */
+.fete-prix-barre {
+  margin-right: 8px; font-size: 1.15rem; font-weight: 700;
+  color: var(--color-text-muted); text-decoration-thickness: 2px;
+  text-decoration-color: color-mix(in srgb, var(--color-accent) 80%, transparent);
+  vertical-align: 4px;
+}
+.fete-promo-ligne {
+  align-self: center; margin: 6px 0 2px; padding: 2px 10px; border-radius: 999px;
+  background: color-mix(in srgb, var(--color-accent) 16%, transparent);
+  color: var(--color-accent); font-size: .74rem; font-weight: 700; letter-spacing: .02em;
+}
+.fete-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
 /* ----- Décorations des packs ----- */
 .xdeco { position: absolute; pointer-events: none; z-index: 2; }
 .xdeco svg { display: block; width: 100%; height: auto; }

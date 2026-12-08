@@ -34,6 +34,8 @@ var FETE = { theme: 'noel', jusquau: '2026-12-24' };
   // harmonise : true = la séance découverte et les packs prennent les couleurs de l'ambiance
   // trait : style du trait sous le bandeau — 'rayures' | 'lumineux' | 'festons' | 'couture' | 'fanions'
   // compte : 'MM-JJ' = jour J du compte à rebours (sinon la date de fin de FETE, si réglée).
+  // promo : [{ carte: titre de la carte, prix: nouveau prix net, plein: nouveau tarif plein }]
+  //         → l'ancien prix est barré ; l'offre s'arrête avec le mode (date jusquau).
   var THEMES = {
     'noel': {
       cadeau: true, ruban: 'Offrez une séance pour Noël',
@@ -42,7 +44,9 @@ var FETE = { theme: 'noel', jusquau: '2026-12-24' };
       msg: 'offrez du sport plutôt qu\'une écharpe de plus', court: 'offrez du sport !',
       cta: 'Carte cadeau', lien: '#contact', compte: '12-24',
       // guirlande tout autour des 3 packs + bonnet sur le Premium
-      deco: [['tous', 'frame', 'full'], ['premium', 'hat']]
+      deco: [['tous', 'frame', 'full'], ['premium', 'hat']],
+      // prix exceptionnel : ancien prix barré (net Hexa-coop), nouveau prix, tarif plein correspondant
+      promo: [{ carte: 'À la séance', prix: '30€', plein: '60€' }]
     },
     'black-friday': {
       trait: 'rayures', palette: 'neon', harmonise: true,
@@ -311,6 +315,32 @@ var FETE = { theme: 'noel', jusquau: '2026-12-24' };
     });
   }
 
+  // Prix exceptionnel de la fête sur une carte : ancien prix barré + nouveau prix
+  function promos() {
+    var cartes = document.querySelectorAll('.pack-card');
+    theme.promo.forEach(function (o) {
+      for (var i = 0; i < cartes.length; i++) {
+        var h = cartes[i].querySelector('h3');
+        if (!h || h.textContent.trim().indexOf(o.carte) !== 0) continue;
+        var prix = cartes[i].querySelector('.pack-price strong.reduced');
+        if (!prix) return;
+        var avant = prix.textContent.trim();
+        prix.insertAdjacentHTML('beforebegin',
+          '<del class="fete-prix-barre"><span class="fete-sr">au lieu de </span>' + avant + '</del>');
+        prix.textContent = o.prix;
+        prix.classList.add('fete-prix-promo');
+        var fin = '';
+        if (FETE.jusquau && !forced) { var p = FETE.jusquau.split('-'); fin = ' jusqu\'au ' + (+p[2]) + '/' + p[1]; }
+        else if (theme.compte) { var m = theme.compte.split('-'); fin = ' jusqu\'au ' + (+m[1]) + '/' + m[0]; }
+        prix.parentNode.insertAdjacentHTML('afterend',
+          '<p class="fete-promo-ligne">Offre ' + theme.titre.replace(/^(Noël)$/, 'de Noël') + fin + '</p>');
+        var note = cartes[i].querySelector('.pack-caption .dim');
+        if (note && o.plein) note.textContent = note.textContent.replace(/tarif plein (\d+€)/, 'tarif plein ' + o.plein + ' au lieu de $1');
+        return;
+      }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     var premium = document.querySelector('.pack-card-highlight');
     var autres = document.querySelectorAll('.pack-card:not(.pack-card-highlight)');
@@ -318,6 +348,7 @@ var FETE = { theme: 'noel', jusquau: '2026-12-24' };
     var cibles = { premium: premium ? [premium] : [], autres: autres, tous: tous,
       pack1: tous[0] ? [tous[0]] : [], pack2: tous[1] ? [tous[1]] : [], pack3: tous[2] ? [tous[2]] : [] };
     if (theme.cadeau) cadeau();
+    if (theme.promo) promos();
     theme.deco.forEach(function (d) {
       var list = cibles[d[0]];
       for (var i = 0; i < list.length; i++) {

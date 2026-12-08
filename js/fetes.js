@@ -273,6 +273,17 @@ var FETE = { theme: 'noel', jusquau: '2026-12-24' };
   }
   // Modes « cadeau » : badge sur la séance découverte + option dans le formulaire de contact
   var CADEAU = 'Offrir une séance (carte cadeau)';
+  // Ligne d'étiquettes sous le prix d'une carte (créée au besoin) : réduction, idée cadeau…
+  function etiquettes(carte) {
+    var l = carte.querySelector('.fete-etiquettes');
+    if (!l) {
+      var prix = carte.querySelector('.pack-price');
+      (prix || carte.querySelector('h3')).insertAdjacentHTML('afterend', '<p class="fete-etiquettes"></p>');
+      l = carte.querySelector('.fete-etiquettes');
+    }
+    return l;
+  }
+
   function cadeau() {
     // Badge « Idée cadeau » sur la carte « À la séance » : une vraie séance à offrir
     // (la séance découverte est surtout un bilan, moins parlant comme cadeau)
@@ -281,7 +292,7 @@ var FETE = { theme: 'noel', jusquau: '2026-12-24' };
       var h = cartes[i].querySelector('h3');
       if (h && /^\s*À la séance/.test(h.textContent)) { carte = cartes[i]; break; }
     }
-    if (carte) carte.insertAdjacentHTML('afterbegin',
+    if (carte) etiquettes(carte).insertAdjacentHTML('beforeend',
       '<span class="fete-badge-cadeau fete-badge-cadeau--carte">' + GIFT + 'Idée cadeau</span>');
     var form = document.getElementById('contactForm');
     var legend = form && form.querySelector('fieldset legend');
@@ -332,8 +343,10 @@ var FETE = { theme: 'noel', jusquau: '2026-12-24' };
         var fin = '';
         if (FETE.jusquau && !forced) { var p = FETE.jusquau.split('-'); fin = ' jusqu\'au ' + (+p[2]) + '/' + p[1]; }
         else if (theme.compte) { var m = theme.compte.split('-'); fin = ' jusqu\'au ' + (+m[1]) + '/' + m[0]; }
-        prix.parentNode.insertAdjacentHTML('afterend',
-          '<p class="fete-promo-ligne">Offre ' + theme.titre.replace(/^(Noël)$/, 'de Noël') + fin + '</p>');
+        var ecart = parseFloat(avant) - parseFloat(o.prix);
+        var moins = ecart > 0 ? '<b>−' + ecart + ' €</b> ' : '';
+        etiquettes(cartes[i]).insertAdjacentHTML('afterbegin',
+          '<span class="fete-promo-ligne">' + moins + 'Offre ' + theme.titre.replace(/^(Noël)$/, 'de Noël') + fin + '</span>');
         var note = cartes[i].querySelector('.pack-caption .dim');
         if (note && o.plein) note.textContent = note.textContent.replace(/tarif plein (\d+€)/, 'tarif plein ' + o.plein + ' au lieu de $1');
         return;

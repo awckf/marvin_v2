@@ -560,6 +560,22 @@ p { margin: 0 0 1em; }
   flex-shrink: 0;
 }
 .pack-card .btn { margin-top: 20px; }
+/* Cartes alignées entre elles : en-tête, trait, phrase, trait, avantages, bouton sur les mêmes lignes */
+.pack-head { display: flex; flex-direction: column; }
+.pack-features { display: flex; flex-direction: column; gap: 6px; }
+.pack-features:empty { display: block; }
+.pack-divider-vide { visibility: hidden; }
+/* une carte par ligne : rien à aligner, pas d'espace vide */
+@media (max-width: 640px) {
+  .pack-divider-vide, .pack-features:empty { display: none; }
+  .pack-card .pack-line + .pack-divider-vide + .pack-features:empty + .btn { margin-top: 20px; }
+}
+.pack-card .btn { margin-top: auto; }
+.pack-card > .pack-features { margin-bottom: 20px; }
+@supports (grid-template-rows: subgrid) {
+  .pack-card { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+  .pack-card .btn { align-self: end; margin-top: 0; }
+}
 
 /* Testimonials */
 .testimonial-card {

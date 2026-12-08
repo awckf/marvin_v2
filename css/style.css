@@ -520,6 +520,17 @@ p { margin: 0 0 1em; }
 .pack-card-highlight { border-color: var(--color-accent); box-shadow: 0 0 30px rgba(192,255,114,.12); }
 .pack-card h3 { font-size: clamp(1.35rem, 1.1rem + 0.5vw, 1.5rem); margin-bottom: 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
 .pack-card h3 .pack-name-accent { color: var(--color-accent); font-weight: 800; }
+/* Gamme : À la séance neutre → Essentiel argent → Premium or / couleur d'accent */
+.pack-card-neutre {
+  --color-accent: #EDEFF2;
+  --color-border: rgba(255, 255, 255, .13);
+}
+.pack-card-neutre .pack-duration {
+  background: transparent;
+  color: var(--color-text-muted);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28);
+}
+.pack-card-neutre .btn-outline { border-color: rgba(255, 255, 255, .3); }
 /* Essentiel en argent (le Premium est en or / couleur d'accent) */
 .pack-card-silver {
   --color-accent: #CFD6DF;
@@ -530,6 +541,12 @@ p { margin: 0 0 1em; }
   background: linear-gradient(180deg, #EEF2F6 0%, #BCC5D0 50%, #8A95A3 100%);
   -webkit-background-clip: text; background-clip: text;
   -webkit-text-fill-color: transparent; color: #CFD6DF;
+}
+.pack-card-silver .pack-price strong.reduced {
+  background: linear-gradient(180deg, #FFFFFF 0%, #DDE3EA 40%, #A7B1BE 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: #CFD6DF;
+  filter: drop-shadow(0 0 10px rgba(207, 214, 223, .18));
 }
 .pack-duration {
   display: inline-block;

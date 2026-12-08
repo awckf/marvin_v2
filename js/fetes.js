@@ -156,11 +156,11 @@ var FETE = { theme: 'noel', jusquau: '2026-12-24' };
   if (pal) document.documentElement.classList.add('fete-pal-' + pal);
   if (theme.harmonise) document.documentElement.classList.add('fete-th');
 
-  // Bandeau (sauf s'il a été fermé ; ignoré en aperçu forcé)
-  var key = 'feteBarClosed-' + name;
-  var closed = false;
-  try { closed = !forced && localStorage.getItem(key) === '1'; } catch (e) {}
-  if (!closed) {
+  // Bandeau : toujours affiché ; il peut être replié en une fine bande (choix mémorisé, ignoré en aperçu forcé)
+  var key = 'feteBarRepli-' + name;
+  var replie = false;
+  try { replie = !forced && (localStorage.getItem(key) === '1' || localStorage.getItem('feteBarClosed-' + name) === '1'); } catch (e) {}
+  {
     bar.className = 'fete-bar fete-bar--' + name + (pal ? ' fete-pal--' + pal : '');
     bar.setAttribute('aria-label', theme.label);
     document.getElementById('feteText').innerHTML = barHTML(theme);
@@ -183,12 +183,18 @@ var FETE = { theme: 'noel', jusquau: '2026-12-24' };
     };
     window.addEventListener('scroll', compact, { passive: true });
     compact();
-    bar.querySelector('.fete-bar-close').addEventListener('click', function () {
-      bar.hidden = true;
-      root.classList.remove('fete-bar-on', 'fete-bar-compact');
-      root.style.setProperty('--fete-h', '0px');
-      try { localStorage.setItem(key, '1'); } catch (e) {}
-    });
+    // Replier / déplier : flèche à droite ; replié, il ne reste qu'une languette en haut (icône + flèche)
+    var btn = bar.querySelector('.fete-bar-close');
+    btn.innerHTML = '<span class="fete-tab-ico" aria-hidden="true">' + ICO[theme.ico] + '</span><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    function plier(oui, memo) {
+      root.classList.toggle('fete-bar-repli', oui);
+      btn.setAttribute('aria-expanded', oui ? 'false' : 'true');
+      btn.setAttribute('aria-label', oui ? 'Afficher l\'annonce' : 'Masquer l\'annonce');
+      if (memo) try { localStorage.setItem(key, oui ? '1' : '0'); localStorage.removeItem('feteBarClosed-' + name); } catch (e) {}
+      hauteur();
+    }
+    plier(replie, false);
+    btn.addEventListener('click', function (e) { e.stopPropagation(); plier(!root.classList.contains('fete-bar-repli'), true); });
   }
 
   // Décorations des packs

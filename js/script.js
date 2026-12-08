@@ -40,7 +40,7 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 // Pre-select the matching "Vous souhaitez" option when arriving via the Pack Premium CTA
 document.querySelectorAll('.cta-premium').forEach((btn) => {
   btn.addEventListener('click', () => {
-    const radio = document.querySelector('input[name="demande"][value="Pack Premium (sur mesure, 6 mois)"]');
+    const radio = document.querySelector('input[name="demande"][value="Pack Premium (sur mesure, 3 mois)"]');
     if (radio) radio.checked = true;
   });
 });

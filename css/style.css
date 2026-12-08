@@ -378,6 +378,18 @@ p { margin: 0 0 1em; }
 }
 .price-desc { font-size: .9rem; color: var(--color-text-muted); }
 .price-discovery-tag { margin-left: 0; }
+.price-discovery-tag sup { font-size: .7em; line-height: 0; }
+/* Séance découverte en bandeau : texte à gauche, prix + bouton à droite (empilée en dessous de 1000px) */
+.price-discovery-tag { white-space: nowrap; }
+@media (min-width: 1001px) {
+  .price-discovery { flex-direction: row; align-items: center; justify-content: space-between; gap: 32px; padding: 24px 32px; text-align: left; }
+  .price-discovery-texte { flex: 1; min-width: 0; }
+  .price-discovery h3 { flex-direction: row; justify-content: flex-start; gap: 12px; margin-bottom: 6px; }
+  .price-discovery .price-desc { margin: 0; max-width: 46ch; }
+  .price-discovery-action { display: flex; align-items: center; gap: 24px; flex-shrink: 0; }
+  .price-discovery .price-block-lg { margin: 0; text-align: right; }
+  .price-discovery-cta { min-width: 180px; }
+}
 .price-block-lg { margin: 18px 0 20px; white-space: nowrap; }
 .price-block-lg strong.reduced { font-size: 2.4rem; font-weight: 900; color: var(--color-accent); line-height: 1; }
 .price-block-lg small { display: block; margin-top: 8px; font-size: .8rem; color: var(--color-text-muted); }

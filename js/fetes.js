@@ -270,9 +270,15 @@ var FETE = { theme: 'noel', jusquau: '2026-12-24' };
   // Modes « cadeau » : badge sur la séance découverte + option dans le formulaire de contact
   var CADEAU = 'Offrir une séance (carte cadeau)';
   function cadeau() {
-    var decouverte = document.querySelector('.price-discovery');
-    if (decouverte) decouverte.insertAdjacentHTML('afterbegin',
-      '<span class="fete-badge-cadeau">' + GIFT + 'Idée cadeau</span>');
+    // Badge « Idée cadeau » sur la carte « À la séance » : une vraie séance à offrir
+    // (la séance découverte est surtout un bilan, moins parlant comme cadeau)
+    var cartes = document.querySelectorAll('.pack-card'), carte = null;
+    for (var i = 0; i < cartes.length; i++) {
+      var h = cartes[i].querySelector('h3');
+      if (h && /^\s*À la séance/.test(h.textContent)) { carte = cartes[i]; break; }
+    }
+    if (carte) carte.insertAdjacentHTML('afterbegin',
+      '<span class="fete-badge-cadeau fete-badge-cadeau--carte">' + GIFT + 'Idée cadeau</span>');
     var form = document.getElementById('contactForm');
     var legend = form && form.querySelector('fieldset legend');
     if (!legend) return;

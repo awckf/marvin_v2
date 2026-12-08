@@ -233,6 +233,12 @@
   font-size: .72rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
 }
 .fete-badge-cadeau svg { width: 14px; height: 14px; }
+/* Sur une carte de formule : posé à cheval sur le bord du haut, sans décaler le contenu */
+.fete-badge-cadeau--carte {
+  position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%);
+  margin: 0; z-index: 2; white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .35);
+}
 .fete-fete-des-meres .fete-badge-cadeau { background: #E8609A; }
 .fete-fete-des-peres .fete-badge-cadeau { background: #3A5F9E; }
 

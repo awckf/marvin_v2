@@ -266,6 +266,38 @@
 .fete-th .xdeco-tag { color: var(--th-accent); }
 .fete-th .fete-badge-cadeau { background: var(--th-accent); color: var(--th-ink); }
 
+/* ----- Formulaire de contact pendant une fête à cadeaux ----- */
+/* Couleur du thème : doré pour Noël, accent de l'ambiance pour les autres */
+.fete-noel { --fete-form: #FFD27A; --fete-form-ink: #3A1010; }
+.fete-noel.fete-pal-sapin { --fete-form: #F5C451; }
+.fete-th { --fete-form: var(--th-accent); --fete-form-ink: var(--th-ink); }
+.contact-form.fete-form { position: relative; margin-top: 14px; }
+.fete-ruban {
+  position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%);
+  display: inline-flex; align-items: center; gap: 7px; margin: 0;
+  padding: 6px 16px; border-radius: 999px; white-space: nowrap;
+  background: var(--fete-form); color: var(--fete-form-ink);
+  font-weight: 700; font-size: .82rem; letter-spacing: .01em;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
+}
+.fete-ruban svg { width: 15px; height: 15px; flex: none; }
+.fete-radio-cadeau {
+  margin: 8px 0 2px; padding: 8px 12px; border-radius: 10px;
+  border: 1px dashed color-mix(in srgb, var(--fete-form) 55%, transparent);
+  background: color-mix(in srgb, var(--fete-form) 8%, transparent);
+  color: var(--color-text);
+}
+.fete-radio-cadeau input { accent-color: var(--fete-form); }
+.fete-aide-cadeau { margin: 6px 2px 4px; font-size: .82rem; line-height: 1.45; color: var(--fete-form); }
+.fete-form-flash { animation: fete-form-flash 1.8s ease-out; }
+@keyframes fete-form-flash {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--fete-form) 60%, transparent); }
+  35% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--fete-form) 35%, transparent), 0 0 36px color-mix(in srgb, var(--fete-form) 30%, transparent); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+@media (max-width: 380px) { .fete-ruban { font-size: .76rem; padding: 5px 12px; } }
+@media (prefers-reduced-motion: reduce) { .fete-form-flash { animation: none; } }
+
 /* ----- Décorations des packs ----- */
 .xdeco { position: absolute; pointer-events: none; z-index: 2; }
 .xdeco svg { display: block; width: 100%; height: auto; }

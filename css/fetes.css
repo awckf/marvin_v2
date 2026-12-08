@@ -229,7 +229,7 @@
 .fete-noel.fete-pal-sapin .price-discovery { --color-accent: #F5C451; --color-border: rgba(245, 196, 81, .24); background: linear-gradient(180deg, #143A27 0%, #0F2219 70%); }
 .fete-noel.fete-pal-nuit .price-discovery { background: linear-gradient(180deg, #18264A 0%, #10182B 70%); }
 
-/* ----- Badge « Idée cadeau » sur la séance découverte (modes cadeau) ----- */
+/* ----- Badge « Idée cadeau » sur la séance à l'unité (modes cadeau) ----- */
 .fete-badge-cadeau {
   align-self: center;
   display: inline-flex; align-items: center; gap: 6px;
@@ -319,7 +319,17 @@
   100% { box-shadow: 0 0 0 0 transparent; }
 }
 @media (max-width: 380px) { .fete-ruban { font-size: .76rem; padding: 5px 12px; } }
-@media (prefers-reduced-motion: reduce) { .fete-form-flash { animation: none; } }
+/* Badge « Idée cadeau » cliquable (mène au formulaire, option cadeau cochée) */
+a.fete-badge-cadeau { text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+a.fete-badge-cadeau:hover, a.fete-badge-cadeau:focus-visible { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+/* Arrivée par le bouton du bandeau : halo sur la carte décorée */
+.fete-carte-flash { animation: fete-carte-flash 2.2s ease-out .35s; }
+@keyframes fete-carte-flash {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--fete-promo, var(--color-accent)) 60%, transparent); }
+  35% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--fete-promo, var(--color-accent)) 35%, transparent), 0 0 40px color-mix(in srgb, var(--fete-promo, var(--color-accent)) 35%, transparent); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+@media (prefers-reduced-motion: reduce) { .fete-form-flash, .fete-carte-flash { animation: none; } }
 
 /* ----- Prix exceptionnel de la fête : ancien prix barré + nouveau prix d'une autre couleur ----- */
 /* --fete-promo : couleur du prix réduit (par défaut le vert du site ; Noël : rouge de fête) */

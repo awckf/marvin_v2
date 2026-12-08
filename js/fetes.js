@@ -46,7 +46,7 @@ var FETE = { theme: 'noel', jusquau: '2026-12-24' };
       // guirlande tout autour des 3 packs + bonnet sur le Premium
       deco: [['tous', 'frame', 'full'], ['premium', 'hat']],
       // prix exceptionnel : ancien prix barré (net Hexa-coop), nouveau prix, tarif plein correspondant
-      promo: [{ carte: 'À la séance', prix: '30€', plein: '60€', ico: 'houx' }]
+      promo: [{ carte: 'À la séance', prix: '35€', plein: '70€', ico: 'houx' }]
     },
     'black-friday': {
       trait: 'rayures', palette: 'neon', harmonise: true,

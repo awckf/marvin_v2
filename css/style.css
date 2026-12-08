@@ -761,7 +761,7 @@ fieldset.form-row { border: none; padding: 0; margin: 0; }
     transition: transform .25s ease;
   }
   .primary-nav.is-open { transform: translateY(0); }
-  .primary-nav a { padding: 12px 0; border-bottom: 1px solid var(--color-border); }
+  .primary-nav a { padding: 12px 0; border-bottom: 1px solid var(--color-border); text-align: center; }
   .primary-nav a:last-child { border-bottom: none; }
   .nav-cta { text-align: center; margin-top: 8px; }
 }

@@ -108,18 +108,25 @@
 }
 .fete-bar-close:hover,
 .fete-bar-close:focus-visible { color: var(--color-text); background: rgba(255,255,255,.06); }
+/* Ordinateur : bandeau un peu plus présent face à l'en-tête */
+@media not all and (max-width: 760px) {
+  .fete-bar { font-size: .95rem; padding: 9px 48px 12px; }
+  .fete-title { font-size: 1.45rem; }
+  .fete-count { font-size: .72rem; padding: 3px 9px; }
+  .fete-cta { font-size: .84rem; padding: 5px 16px; }
+}
 /* message court dès que la place devient juste */
 @media (max-width: 1000px) {
   .fete-msg { display: none; }
   .fete-msg-court { display: inline; }
 }
 @media (max-width: 760px) {
-  .fete-bar { font-size: .8rem; padding: 6px 36px 10px; background: var(--fete-bg); }
-  .fete-bar p { flex-direction: column; gap: 5px; }
+  .fete-bar { font-size: .8rem; line-height: 1.2; padding: 5px 36px 8px; background: var(--fete-bg); }
+  .fete-bar p { flex-direction: column; gap: 3px; }
   .fete-l1 { gap: 7px; max-width: 100%; }
   .fete-title { font-size: 1.15rem; }
-  .fete-cta { font-size: .76rem; padding: 4px 16px; }
-  .fete-bar-close { top: 6px; transform: none; }
+  .fete-cta { font-size: .76rem; padding: 3px 16px; }
+  .fete-bar-close { top: 4px; transform: none; }
 }
 /* Téléphone, après défilement : une seule ligne (icône, titre, bouton) */
 @media (max-width: 760px) {

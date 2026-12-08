@@ -27,6 +27,7 @@ var FETE = { theme: 'noel', jusquau: '2026-12-24' };
   // Chaque thème : bandeau (icône, titre, message long/court, bouton, compte à rebours)
   // + décorations [cible, dessin, option]. Cibles : 'premium', 'autres', 'tous', 'pack1..3'.
   // cadeau : true = badge « Idée cadeau » sur la séance découverte + option cadeau dans le formulaire
+  //          (ruban : texte affiché sur le haut du formulaire)
   // palette : variante de couleurs (Noël : 'rouge' | 'sapin' | 'nuit' ; Black Friday : 'neon' | 'or' | 'rouge' ;
   //           fête des mères : 'rose' | 'lilas' | 'corail' ; fête des pères : 'marine' | 'cognac' | 'ardoise' ;
   //           Saint-Valentin : 'carmin' | 'framboise' | 'champagne')
@@ -35,7 +36,7 @@ var FETE = { theme: 'noel', jusquau: '2026-12-24' };
   // compte : 'MM-JJ' = jour J du compte à rebours (sinon la date de fin de FETE, si réglée).
   var THEMES = {
     'noel': {
-      cadeau: true,
+      cadeau: true, ruban: 'Offrez une séance pour Noël',
       trait: 'rayures', palette: 'rouge',
       label: 'Offre de Noël', ico: 'cadeau', titre: 'Noël',
       msg: 'offrez du sport plutôt qu\'une écharpe de plus', court: 'offrez du sport !',
@@ -51,7 +52,7 @@ var FETE = { theme: 'noel', jusquau: '2026-12-24' };
       deco: [['premium', 'tag']]
     },
     'fete-des-meres': {
-      cadeau: true,
+      cadeau: true, ruban: 'Un cadeau pour la fête des mères',
       trait: 'rayures', palette: 'rose', harmonise: true,
       label: 'Fête des mères', ico: 'coeur', titre: 'Fête des mères',
       msg: 'offrez-lui un moment rien que pour elle', court: 'un cadeau pour elle',
@@ -59,7 +60,7 @@ var FETE = { theme: 'noel', jusquau: '2026-12-24' };
       deco: [['premium', 'flowers']]
     },
     'fete-des-peres': {
-      cadeau: true,
+      cadeau: true, ruban: 'Un cadeau pour la fête des pères',
       trait: 'rayures', palette: 'marine', harmonise: true,
       label: 'Fête des pères', ico: 'cadeau', titre: 'Fête des pères',
       msg: 'il a assez de cravates, offrez-lui du sport !', court: 'offrez-lui du sport !',
@@ -67,7 +68,7 @@ var FETE = { theme: 'noel', jusquau: '2026-12-24' };
       deco: [['premium', 'bowtie']]
     },
     'saint-valentin': {
-      cadeau: true,
+      cadeau: true, ruban: 'Un cadeau pour la Saint-Valentin',
       trait: 'rayures', palette: 'carmin', harmonise: true,
       label: 'Saint-Valentin', ico: 'coeur', titre: 'Saint-Valentin',
       msg: 'offrez-lui une séance, le cadeau qui fait du bien au cœur', court: 'un cadeau pour le cœur',
@@ -255,13 +256,36 @@ var FETE = { theme: 'noel', jusquau: '2026-12-24' };
     var decouverte = document.querySelector('.price-discovery');
     if (decouverte) decouverte.insertAdjacentHTML('afterbegin',
       '<span class="fete-badge-cadeau">' + GIFT + 'Idée cadeau</span>');
-    var legend = document.querySelector('#contactForm fieldset legend');
+    var form = document.getElementById('contactForm');
+    var legend = form && form.querySelector('fieldset legend');
     if (!legend) return;
+
+    // Ruban aux couleurs du thème sur le haut du formulaire
+    form.classList.add('fete-form');
+    form.insertAdjacentHTML('afterbegin',
+      '<p class="fete-ruban">' + ICO[theme.ico] + '<span>' + (theme.ruban || 'Offrez une séance') + '</span></p>');
+
+    // Option cadeau, mise en avant, avec une aide qui apparaît quand elle est cochée
     legend.insertAdjacentHTML('afterend',
-      '<label class="radio-label"><input type="radio" name="demande" value="Carte cadeau / séance à offrir" id="demandeCadeau"> ' + CADEAU + '</label>');
-    // en arrivant par le bouton du bandeau, l'option cadeau est déjà cochée
+      '<label class="radio-label fete-radio-cadeau"><input type="radio" name="demande" value="Carte cadeau / séance à offrir" id="demandeCadeau"> ' + CADEAU + '</label>' +
+      '<p class="fete-aide-cadeau" id="feteAideCadeau" hidden>Dites-nous pour qui (prénom) et son objectif : Marvin vous recontacte pour préparer la carte cadeau.</p>');
+    var radio = document.getElementById('demandeCadeau'), aide = document.getElementById('feteAideCadeau');
+    var msg = document.getElementById('message'), placeholder = msg ? msg.placeholder : '';
+    var sujet = form.querySelector('input[name="subject"]'), sujetBase = sujet ? sujet.value : '';
+    function maj() {
+      var on = radio.checked;
+      aide.hidden = !on;
+      if (msg) msg.placeholder = on ? 'Pour qui est ce cadeau ? Son objectif, vos disponibilités…' : placeholder;
+      if (sujet) sujet.value = on ? 'Carte cadeau ' + theme.titre + ' — Marvin Coaching' : sujetBase;
+    }
+    form.addEventListener('change', function (e) { if (e.target.name === 'demande') maj(); });
+
+    // En arrivant par le bouton du bandeau : option cadeau cochée + halo sur le formulaire
     var cta = document.querySelector('.fete-cta');
-    if (cta) cta.addEventListener('click', function () { document.getElementById('demandeCadeau').checked = true; });
+    if (cta) cta.addEventListener('click', function () {
+      radio.checked = true; maj();
+      form.classList.remove('fete-form-flash'); void form.offsetWidth; form.classList.add('fete-form-flash');
+    });
   }
 
   document.addEventListener('DOMContentLoaded', function () {

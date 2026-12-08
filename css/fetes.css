@@ -431,3 +431,28 @@ a.fete-badge-cadeau:hover, a.fete-badge-cadeau:focus-visible { transform: transl
 .xdeco-sapin svg { width: auto; overflow: visible; }
 /* les branches débordent de la carte : on les coupe au bord de l'écran (pas de défilement horizontal) */
 .fete-noel #tarifs { overflow-x: clip; }
+
+/* ----- Bandeau repliable : flèche à la place de la croix ----- */
+/* replié : le bandeau disparaît, il ne reste qu'une petite étiquette (cadeau + flèche) accrochée en haut à droite */
+.fete-bar-close { display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+.fete-bar-close svg { transition: transform .25s ease; }
+.fete-bar-close .fete-tab-ico { display: none; }
+.fete-bar-repli .fete-bar { height: 0; padding: 0; overflow: visible; }
+.fete-bar-repli .fete-bar p,
+.fete-bar-repli .fete-bar::after,
+.fete-bar-repli .fete-fanions { display: none; }
+.fete-bar-repli .fete-bar-close {
+  top: 0; right: 18px; left: auto; transform: none;
+  width: auto; height: 22px; padding: 0 11px; border-radius: 0 0 11px 11px;
+  background: var(--fete-bg); color: var(--fete-accent);
+  box-shadow: 0 3px 10px rgba(0,0,0,.4);
+}
+/* zone de clic agrandie (~44px) sans changer la taille visible */
+.fete-bar-repli .fete-bar-close::before { content: ""; position: absolute; inset: -4px -10px -18px; }
+/* téléphone : le menu ☰ est juste dessous, la zone de clic ne descend pas plus bas que l'étiquette */
+@media (max-width: 760px) { .fete-bar-repli .fete-bar-close::before { inset: -4px -12px 0; } }
+.fete-bar-repli .fete-bar-close .fete-tab-ico { display: inline-flex; }
+.fete-bar-repli .fete-bar-close .fete-tab-ico svg { width: 13px; height: 13px; }
+.fete-bar-repli .fete-bar-close:hover, .fete-bar-repli .fete-bar-close:focus-visible { background: var(--fete-bg); color: #fff; }
+.fete-bar-repli .fete-bar-close > svg { transform: rotate(180deg); width: 11px; height: 11px; }
+@media (prefers-reduced-motion: reduce) { .fete-bar-close svg { transition: none; } }

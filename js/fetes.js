@@ -195,6 +195,12 @@ var FETE = { theme: 'noel', jusquau: '2026-12-24' };
     }
     plier(replie, false);
     btn.addEventListener('click', function (e) { e.stopPropagation(); plier(!root.classList.contains('fete-bar-repli'), true); });
+    // Retour à l'accueil (menu ou logo) : le bandeau réapparaît
+    // (délégation : le script est chargé avant l'en-tête)
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href="#accueil"]');
+      if (a && root.classList.contains('fete-bar-repli')) plier(false, true);
+    });
   }
 
   // Décorations des packs

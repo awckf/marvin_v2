@@ -678,7 +678,9 @@ fieldset.form-row { border: none; padding: 0; margin: 0; }
    Responsive
    ========================================================================== */
 @media (max-width: 900px) {
-  .about-grid, .contact-grid { grid-template-columns: 1fr; }
+  /* minmax(0, 1fr) : la colonne peut rétrécir sous la largeur de son contenu
+     (formulaire + captcha), sinon la page déborde sur les petits téléphones */
+  .about-grid, .contact-grid { grid-template-columns: minmax(0, 1fr); }
   .cards-grid { grid-template-columns: 1fr 1fr; }
   .pack-grid { grid-template-columns: 1fr 1fr; }
 
@@ -715,6 +717,12 @@ fieldset.form-row { border: none; padding: 0; margin: 0; }
   .hexacoop-steps { grid-template-columns: 1fr; }
   .price-block-lg strong.reduced { font-size: 2rem; }
   .hero { min-height: 100vh; text-align: left; }
+  .contact-form { padding: 22px 18px; }
+}
+
+/* Très petits téléphones : le captcha (largeur fixe ~300px) est réduit pour tenir */
+@media (max-width: 380px) {
+  .h-captcha { transform: scale(.88); transform-origin: left top; margin-bottom: -10px; }
 }
 
 /* Accessibilité : pas d'animation si le visiteur a demandé à les réduire */

@@ -1,0 +1,329 @@
+/* ==========================================================================
+   Modes « fête » — bandeau + décorations des packs (voir js/fetes.js)
+   Le thème actif ajoute la classe .fete-bar--<theme> au bandeau.
+   ========================================================================== */
+
+/* ----- Bandeau (commun à tous les thèmes) ----- */
+.fete-bar {
+  --fete-accent: var(--color-accent);
+  --fete-ink: #0D0F0A;
+  --fete-bg: linear-gradient(90deg, #151A12 0%, #22301A 50%, #151A12 100%);
+  --fete-motifs: none;
+  --fete-c1: #D94A41;
+  --fete-c2: #F4F7F2;
+  --fete-solid: #1A2215;
+  position: relative;
+  z-index: 201;
+  background: var(--fete-motifs), var(--fete-bg);
+  color: var(--color-text);
+  font-size: .86rem;
+  line-height: 1.3;
+  padding: 7px 48px 10px;
+}
+.fete-bar[hidden] { display: none; }
+/* ----- Trait du bas : 5 styles (data-trait) ----- */
+.fete-bar::after { content: ""; position: absolute; left: 0; right: 0; pointer-events: none; }
+/* rayures « sucre d'orge » */
+.fete-bar[data-trait="rayures"]::after {
+  bottom: 0; height: 3px; opacity: .85;
+  background: repeating-linear-gradient(-45deg, var(--fete-c1) 0 8px, var(--fete-c2) 8px 16px);
+}
+/* trait lumineux façon néon */
+.fete-bar[data-trait="lumineux"]::after {
+  bottom: 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--fete-c1) 18%, var(--fete-c2) 50%, var(--fete-c1) 82%, transparent);
+  box-shadow: 0 0 10px 1px var(--fete-c1);
+}
+/* festons : le bas du bandeau en petites vagues */
+.fete-bar[data-trait="festons"] { padding-bottom: 7px; }
+.fete-bar[data-trait="festons"]::after {
+  top: calc(100% - 2px); height: 8px;
+  background: var(--fete-c1);
+  -webkit-mask: radial-gradient(circle at 8px 0, #000 7px, transparent 7.5px) 0 0 / 16px 8px repeat-x, linear-gradient(#000, #000) 0 0 / 100% 2px no-repeat;
+          mask: radial-gradient(circle at 8px 0, #000 7px, transparent 7.5px) 0 0 / 16px 8px repeat-x, linear-gradient(#000, #000) 0 0 / 100% 2px no-repeat;
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,.4));
+}
+/* couture : ruban avec piqûre en pointillés */
+.fete-bar[data-trait="couture"]::after {
+  bottom: 0; height: 6px;
+  background:
+    repeating-linear-gradient(90deg, var(--fete-c2) 0 6px, transparent 6px 11px) center / 100% 1.5px no-repeat,
+    var(--fete-c1);
+}
+/* fanions : la rangée de petits drapeaux est dessinée par js/fetes.js */
+.fete-bar[data-trait="fanions"]::after { display: none; }
+.fete-fanions { position: absolute; left: 0; top: 100%; width: 100%; height: 12px; pointer-events: none; }
+
+.fete-bar p {
+  margin: 0;
+  display: flex; align-items: center; justify-content: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+/* ligne 1 : toujours sur une seule ligne, le message se raccourcit (…) si besoin */
+.fete-l1 { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+.fete-ico, .fete-title, .fete-count, .fete-cta { flex-shrink: 0; }
+.fete-msg, .fete-msg-court { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.fete-ico { display: inline-flex; color: var(--fete-accent); }
+.fete-ico svg { display: block; }
+.fete-title {
+  font-family: var(--font-script);
+  font-size: 1.3rem; line-height: 1;
+  color: var(--fete-accent);
+  margin-right: -2px;
+}
+.fete-msg-court { display: none; }
+.fete-count {
+  font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--fete-accent);
+  border: 1px solid currentColor; border-radius: 999px;
+  padding: 2px 8px;
+}
+.fete-cta {
+  position: relative; overflow: hidden;
+  display: inline-block;
+  background: var(--fete-accent); color: var(--fete-ink);
+  font-size: .78rem; font-weight: 800; text-decoration: none; white-space: nowrap;
+  padding: 4px 13px; border-radius: 999px;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.fete-cta:hover, .fete-cta:focus-visible { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+/* reflet qui passe de temps en temps sur le bouton */
+.fete-cta::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent);
+  transform: skewX(-20deg);
+  animation: fete-shine 5s ease-in-out 1.5s infinite;
+}
+@keyframes fete-shine { 0% { left: -60%; } 22%, 100% { left: 130%; } }
+.fete-bar-close {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  width: 30px; height: 30px; border: 0; border-radius: 50%;
+  background: transparent; color: var(--color-text-muted);
+  font-size: 1.2rem; line-height: 1; cursor: pointer;
+}
+.fete-bar-close:hover,
+.fete-bar-close:focus-visible { color: var(--color-text); background: rgba(255,255,255,.06); }
+/* message court dès que la place devient juste */
+@media (max-width: 1000px) {
+  .fete-msg { display: none; }
+  .fete-msg-court { display: inline; }
+}
+@media (max-width: 760px) {
+  .fete-bar { font-size: .8rem; padding: 6px 36px 10px; background: var(--fete-bg); }
+  .fete-bar p { flex-direction: column; gap: 5px; }
+  .fete-l1 { gap: 7px; max-width: 100%; }
+  .fete-title { font-size: 1.15rem; }
+  .fete-cta { font-size: .76rem; padding: 4px 16px; }
+  .fete-bar-close { top: 6px; transform: none; }
+}
+
+/* ----- Couleurs et motifs par thème ----- */
+.fete-bar--noel { --fete-motifs: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23A8B3A0' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5'/%3E%3C/g%3E%3C/svg%3E") left 3% top 7px / 13px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23A8B3A0' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5'/%3E%3C/g%3E%3C/svg%3E") left 7.5% bottom 7px / 8px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23A8B3A0' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5'/%3E%3C/g%3E%3C/svg%3E") left 12% top 5px / 6px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23A8B3A0' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5'/%3E%3C/g%3E%3C/svg%3E") right 3% bottom 8px / 12px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23A8B3A0' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5'/%3E%3C/g%3E%3C/svg%3E") right 7.5% top 6px / 8px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23A8B3A0' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5'/%3E%3C/g%3E%3C/svg%3E") right 12% bottom 6px / 6px no-repeat; }
+.fete-bar--black-friday {
+  --fete-bg: #000;
+  --fete-c1: #C0FF72; --fete-c2: #F4F7F2; --fete-solid: #000;
+}
+
+.fete-bar--fete-des-meres {
+  --fete-accent: #F7A1C4;
+  --fete-motifs: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23F7A1C4' d='M12 21s-7.5-4.6-9.6-9.3C.9 7.9 3.3 4 7 4c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.7 0 6.1 3.9 4.6 7.7C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") left 3% top 7px / 13px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23F7A1C4' d='M12 21s-7.5-4.6-9.6-9.3C.9 7.9 3.3 4 7 4c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.7 0 6.1 3.9 4.6 7.7C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") left 7.5% bottom 7px / 8px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23F7A1C4' d='M12 21s-7.5-4.6-9.6-9.3C.9 7.9 3.3 4 7 4c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.7 0 6.1 3.9 4.6 7.7C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") left 12% top 5px / 6px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23F7A1C4' d='M12 21s-7.5-4.6-9.6-9.3C.9 7.9 3.3 4 7 4c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.7 0 6.1 3.9 4.6 7.7C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") right 3% bottom 8px / 12px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23F7A1C4' d='M12 21s-7.5-4.6-9.6-9.3C.9 7.9 3.3 4 7 4c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.7 0 6.1 3.9 4.6 7.7C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") right 7.5% top 6px / 8px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23F7A1C4' d='M12 21s-7.5-4.6-9.6-9.3C.9 7.9 3.3 4 7 4c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.7 0 6.1 3.9 4.6 7.7C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") right 12% bottom 6px / 6px no-repeat;
+  --fete-c1: #F7A1C4; --fete-c2: #F4F7F2; --fete-solid: #1A2215;
+}
+.fete-bar--fete-des-peres {
+  --fete-accent: #8EC5FF;
+  --fete-c1: #3A5F9E; --fete-c2: #8EC5FF;
+}
+.fete-bar--saint-valentin {
+  --fete-accent: #FF8FA3;
+  --fete-motifs: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FF8FA3' d='M12 21s-7.5-4.6-9.6-9.3C.9 7.9 3.3 4 7 4c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.7 0 6.1 3.9 4.6 7.7C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") left 3% top 7px / 13px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FF8FA3' d='M12 21s-7.5-4.6-9.6-9.3C.9 7.9 3.3 4 7 4c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.7 0 6.1 3.9 4.6 7.7C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") left 7.5% bottom 7px / 8px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FF8FA3' d='M12 21s-7.5-4.6-9.6-9.3C.9 7.9 3.3 4 7 4c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.7 0 6.1 3.9 4.6 7.7C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") left 12% top 5px / 6px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FF8FA3' d='M12 21s-7.5-4.6-9.6-9.3C.9 7.9 3.3 4 7 4c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.7 0 6.1 3.9 4.6 7.7C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") right 3% bottom 8px / 12px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FF8FA3' d='M12 21s-7.5-4.6-9.6-9.3C.9 7.9 3.3 4 7 4c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.7 0 6.1 3.9 4.6 7.7C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") right 7.5% top 6px / 8px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FF8FA3' d='M12 21s-7.5-4.6-9.6-9.3C.9 7.9 3.3 4 7 4c2.1 0 3.6 1.2 5 3 1.4-1.8 2.9-3 5-3 3.7 0 6.1 3.9 4.6 7.7C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") right 12% bottom 6px / 6px no-repeat;
+  --fete-c1: #FF8FA3; --fete-c2: #F4F7F2;
+}
+
+
+/* ----- Noël : palettes de couleurs du bandeau ----- */
+/* Rouge & or */
+.fete-bar--noel.fete-pal--rouge {
+  --fete-bg: linear-gradient(90deg, #6B1414 0%, #A3231E 50%, #6B1414 100%);
+  --fete-accent: #FFD27A;
+  --fete-ink: #4A0F0F;
+  --fete-c1: #FFD27A; --fete-c2: #FFF8E7;
+  --fete-motifs: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23FFE7E3' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5'/%3E%3C/g%3E%3C/svg%3E") left 3% top 7px / 13px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23FFE7E3' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5'/%3E%3C/g%3E%3C/svg%3E") left 7.5% bottom 7px / 8px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23FFE7E3' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5'/%3E%3C/g%3E%3C/svg%3E") left 12% top 5px / 6px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23FFE7E3' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5'/%3E%3C/g%3E%3C/svg%3E") right 3% bottom 8px / 12px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23FFE7E3' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5'/%3E%3C/g%3E%3C/svg%3E") right 7.5% top 6px / 8px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23FFE7E3' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5'/%3E%3C/g%3E%3C/svg%3E") right 12% bottom 6px / 6px no-repeat;
+  color: #FFF8F3;
+}
+.fete-bar--noel.fete-pal--rouge .fete-bar-close { color: #FFD9D4; }
+/* Vert sapin & or */
+.fete-bar--noel.fete-pal--sapin {
+  --fete-bg: linear-gradient(90deg, #0C2E1C 0%, #17553A 50%, #0C2E1C 100%);
+  --fete-accent: #F5C451;
+  --fete-ink: #1B1405;
+  --fete-c1: #D94A41; --fete-c2: #F4F7F2;
+  --fete-motifs: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23CFE3D5' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5'/%3E%3C/g%3E%3C/svg%3E") left 3% top 7px / 13px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23CFE3D5' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5'/%3E%3C/g%3E%3C/svg%3E") left 7.5% bottom 7px / 8px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23CFE3D5' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5'/%3E%3C/g%3E%3C/svg%3E") left 12% top 5px / 6px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23CFE3D5' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5'/%3E%3C/g%3E%3C/svg%3E") right 3% bottom 8px / 12px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23CFE3D5' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5'/%3E%3C/g%3E%3C/svg%3E") right 7.5% top 6px / 8px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23CFE3D5' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5'/%3E%3C/g%3E%3C/svg%3E") right 12% bottom 6px / 6px no-repeat;
+}
+/* Nuit d'hiver : bleu nuit, or et flocons blancs */
+.fete-bar--noel.fete-pal--nuit {
+  --fete-bg: linear-gradient(90deg, #0B1530 0%, #1D3266 50%, #0B1530 100%);
+  --fete-accent: #FFD27A;
+  --fete-ink: #14203F;
+  --fete-c1: #F4F7F2; --fete-c2: #8FB8F0;
+  --fete-motifs: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23FFFFFF' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5'/%3E%3C/g%3E%3C/svg%3E") left 3% top 7px / 13px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23FFFFFF' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5'/%3E%3C/g%3E%3C/svg%3E") left 7.5% bottom 7px / 8px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23FFFFFF' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5'/%3E%3C/g%3E%3C/svg%3E") left 12% top 5px / 6px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23FFFFFF' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5'/%3E%3C/g%3E%3C/svg%3E") right 3% bottom 8px / 12px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23FFFFFF' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5'/%3E%3C/g%3E%3C/svg%3E") right 7.5% top 6px / 8px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg stroke='%23FFFFFF' stroke-width='1.6' stroke-linecap='round' fill='none'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17l17.4-10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5'/%3E%3C/g%3E%3C/svg%3E") right 12% bottom 6px / 6px no-repeat;
+}
+
+
+/* ----- Noël : les packs prennent les couleurs du bandeau ----- */
+/* On redéfinit localement les couleurs du site dans la grille des packs */
+.fete-noel .pack-grid {
+  --color-accent: #FFD27A;
+  --color-border: rgba(255, 210, 122, .24);
+}
+.fete-noel .pack-card-highlight { box-shadow: 0 0 34px rgba(255, 210, 122, .16); }
+.fete-noel .pack-card .btn-outline:hover { color: #3A1010; }
+/* Rouge & or */
+.fete-noel.fete-pal-rouge .pack-grid { --color-bg-alt: #1D1311; }
+.fete-noel.fete-pal-rouge .pack-card-highlight { background: linear-gradient(180deg, #3A1513 0%, #1D1311 55%); }
+/* Vert sapin & or */
+.fete-noel.fete-pal-sapin .pack-grid { --color-accent: #F5C451; --color-border: rgba(245, 196, 81, .24); --color-bg-alt: #0F2219; }
+.fete-noel.fete-pal-sapin .pack-card-highlight { background: linear-gradient(180deg, #17452E 0%, #0F2219 55%); }
+/* Nuit d'hiver */
+.fete-noel.fete-pal-nuit .pack-grid { --color-bg-alt: #10182B; }
+.fete-noel.fete-pal-nuit .pack-card-highlight { background: linear-gradient(180deg, #1C2C57 0%, #10182B 55%); }
+
+
+/* ----- Noël : la séance découverte prend aussi les couleurs du thème ----- */
+.fete-noel .price-discovery {
+  --color-accent: #FFD27A;
+  --color-border: rgba(255, 210, 122, .24);
+  box-shadow: 0 0 30px rgba(255, 210, 122, .14), var(--shadow);
+}
+.fete-noel .price-discovery .btn-accent { color: #3A1010; }
+/* Survol : fond sombre + texte et halo à la couleur du thème (sinon le texte foncé disparaît) */
+.fete-noel .price-discovery .btn-accent:hover,
+.fete-th .price-discovery .btn-accent:hover {
+  color: var(--color-accent);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--color-accent) 35%, transparent);
+}
+.fete-noel.fete-pal-rouge .price-discovery { background: linear-gradient(180deg, #2E1412 0%, #1D1311 70%); }
+.fete-noel.fete-pal-sapin .price-discovery { --color-accent: #F5C451; --color-border: rgba(245, 196, 81, .24); background: linear-gradient(180deg, #143A27 0%, #0F2219 70%); }
+.fete-noel.fete-pal-nuit .price-discovery { background: linear-gradient(180deg, #18264A 0%, #10182B 70%); }
+
+/* ----- Badge « Idée cadeau » sur la séance découverte (modes cadeau) ----- */
+.fete-badge-cadeau {
+  align-self: center;
+  display: inline-flex; align-items: center; gap: 6px;
+  margin: -6px 0 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #D94A41; color: #FFF8E7;
+  font-size: .72rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+}
+.fete-badge-cadeau svg { width: 14px; height: 14px; }
+.fete-fete-des-meres .fete-badge-cadeau { background: #E8609A; }
+.fete-fete-des-peres .fete-badge-cadeau { background: #3A5F9E; }
+
+
+/* ----- Thèmes harmonisés (Black Friday, fête des mères) : bandeau + séance découverte + packs -----
+   Chaque ambiance pose sur <html> : --th-accent (couleur vive), --th-ink (texte sur l'accent),
+   --th-bar (fond du bandeau), --th-card (fond des cartes), --th-hi (haut du dégradé), --th-glow (halo) */
+.fete-black-friday.fete-pal-neon  { --th-accent: #C0FF72; --th-ink: #0D0F0A; --th-bar: #000; --th-card: #070807; --th-hi: #1A2610; --th-glow: rgba(192, 255, 114, .18); }
+.fete-black-friday.fete-pal-or    { --th-accent: #E8C56A; --th-ink: #14100A; --th-bar: #000; --th-card: #0A0906; --th-hi: #2B2311; --th-glow: rgba(232, 197, 106, .18); }
+.fete-black-friday.fete-pal-rouge { --th-accent: #FF4D4D; --th-ink: #FFFFFF; --th-bar: #000; --th-card: #0B0606; --th-hi: #2E0D0D; --th-glow: rgba(255, 77, 77, .2); }
+.fete-fete-des-meres.fete-pal-rose   { --th-accent: #F7A1C4; --th-ink: #3A0F24; --th-bar: linear-gradient(90deg, #2E1522 0%, #5A2540 50%, #2E1522 100%); --th-card: #1B1217; --th-hi: #3D1B2D; --th-glow: rgba(247, 161, 196, .18); }
+.fete-fete-des-meres.fete-pal-lilas  { --th-accent: #D9B8FF; --th-ink: #24153A; --th-bar: linear-gradient(90deg, #1F1830 0%, #45335F 50%, #1F1830 100%); --th-card: #16131D; --th-hi: #2F2545; --th-glow: rgba(217, 184, 255, .18); }
+.fete-fete-des-meres.fete-pal-corail { --th-accent: #FFB199; --th-ink: #3A140C; --th-bar: linear-gradient(90deg, #2E1712 0%, #5E2E22 50%, #2E1712 100%); --th-card: #1B1311; --th-hi: #3C1F18; --th-glow: rgba(255, 177, 153, .18); }
+.fete-fete-des-peres.fete-pal-marine  { --th-accent: #8EC5FF; --th-ink: #0E1E36; --th-bar: linear-gradient(90deg, #0F1B30 0%, #22406E 50%, #0F1B30 100%); --th-card: #0F141D; --th-hi: #1B2C47; --th-glow: rgba(142, 197, 255, .18); }
+.fete-fete-des-peres.fete-pal-cognac  { --th-accent: #E3AE72; --th-ink: #2A170A; --th-bar: linear-gradient(90deg, #26170D 0%, #5A3519 50%, #26170D 100%); --th-card: #18120D; --th-hi: #352215; --th-glow: rgba(227, 174, 114, .18); }
+.fete-fete-des-peres.fete-pal-ardoise { --th-accent: #B9C7D8; --th-ink: #18202B; --th-bar: linear-gradient(90deg, #171C23 0%, #36404D 50%, #171C23 100%); --th-card: #12151A; --th-hi: #252C36; --th-glow: rgba(185, 199, 216, .16); }
+.fete-saint-valentin.fete-pal-carmin    { --th-accent: #FF6B86; --th-ink: #FFFFFF; --th-bar: linear-gradient(90deg, #2A0A14 0%, #6A1430 50%, #2A0A14 100%); --th-card: #1A0D11; --th-hi: #3E1220; --th-glow: rgba(255, 107, 134, .2); }
+.fete-saint-valentin.fete-pal-framboise { --th-accent: #FF7EC2; --th-ink: #3A0626; --th-bar: linear-gradient(90deg, #2A0A1F 0%, #5E1647 50%, #2A0A1F 100%); --th-card: #1A0D16; --th-hi: #3A1230; --th-glow: rgba(255, 126, 194, .2); }
+.fete-saint-valentin.fete-pal-champagne { --th-accent: #F0CF95; --th-ink: #2E0A14; --th-bar: linear-gradient(90deg, #22070F 0%, #561028 50%, #22070F 100%); --th-card: #170B0E; --th-hi: #36111C; --th-glow: rgba(240, 207, 149, .18); }
+
+.fete-th .fete-bar {
+  --fete-bg: var(--th-bar);
+  --fete-accent: var(--th-accent);
+  --fete-ink: var(--th-ink);
+}
+.fete-black-friday .fete-bar { --fete-c1: var(--th-accent); --fete-c2: #000; }
+.fete-fete-des-meres .fete-bar { --fete-c1: var(--th-accent); --fete-c2: #F4F7F2; }
+.fete-fete-des-peres .fete-bar { --fete-c1: var(--th-accent); --fete-c2: #F4F7F2; }
+.fete-saint-valentin .fete-bar { --fete-c1: var(--th-accent); --fete-c2: #F4F7F2; }
+.fete-th .pack-grid,
+.fete-th .price-discovery {
+  --color-accent: var(--th-accent);
+  --color-border: color-mix(in srgb, var(--th-accent) 28%, transparent);
+  --color-bg-alt: var(--th-card);
+}
+.fete-th .pack-card { background: var(--th-card); }
+.fete-th .pack-card-highlight,
+.fete-th .price-discovery {
+  background: linear-gradient(180deg, var(--th-hi) 0%, var(--th-card) 60%);
+  box-shadow: 0 0 34px var(--th-glow), var(--shadow);
+}
+.fete-th .pack-duration,
+.fete-th .price-discovery .table-tag-accent,
+.fete-th .pack-grid .check,
+.fete-th .price-discovery .btn-accent,
+.fete-th .pack-card .btn-outline:hover { color: var(--th-ink); }
+.fete-th .xdeco-tag { color: var(--th-accent); }
+.fete-th .fete-badge-cadeau { background: var(--th-accent); color: var(--th-ink); }
+
+/* ----- Décorations des packs ----- */
+.xdeco { position: absolute; pointer-events: none; z-index: 2; }
+.xdeco svg { display: block; width: 100%; height: auto; }
+
+/* Noël : nœud cadeau */
+.xdeco-bow { width: 58px; top: -22px; left: 50%; transform: translateX(-50%); filter: drop-shadow(0 3px 5px rgba(0,0,0,.35)); }
+
+/* Noël : bonnet sur le coin */
+.xdeco-hat { width: 84px; top: -50px; right: -26px; transform: rotate(14deg); filter: drop-shadow(0 5px 7px rgba(0,0,0,.45)); }
+.xdeco-hat.xdeco-hat-sm { width: 52px; top: -30px; right: -14px; }
+
+/* Noël : guirlande sur le haut + cascade le long du bord droit */
+.xdeco-garland { top: -6px; left: 10px; right: 10px; }
+.xdeco-drop { width: 40px; top: 22px; right: -30px; z-index: 1; }
+.xdeco-garland svg, .xdeco-drop svg { overflow: visible; }
+.xdeco-garland .glow, .xdeco-drop .glow { opacity: .75; animation: fete-glow 2.8s ease-in-out infinite; }
+.xdeco-garland .bulb:nth-of-type(3n) .glow { animation-delay: -.9s; }
+.xdeco-garland .bulb:nth-of-type(3n+1) .glow { animation-delay: -1.9s; }
+.xdeco-garland .bulb:nth-of-type(4n) .glow { animation-duration: 3.6s; }
+.xdeco-drop .bulb:nth-of-type(2n) .glow { animation-delay: -1.2s; }
+.xdeco-drop .bulb:nth-of-type(3n) .glow { animation-delay: -2.1s; animation-duration: 3.6s; }
+@keyframes fete-glow { 0%, 100% { opacity: .8; } 50% { opacity: .15; } }
+
+/* Black Friday : étiquette qui pend au coin et se balance */
+.xdeco-tag { width: 58px; top: -16px; right: -36px; transform-origin: 50% 0; animation: fete-swing 3.5s ease-in-out infinite; filter: drop-shadow(0 6px 8px rgba(0,0,0,.5)); }
+@keyframes fete-swing { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+
+/* Fête des pères : nœud papillon centré sur la bordure */
+.xdeco-bowtie { width: 76px; top: -23px; left: 50%; transform: translateX(-50%); filter: drop-shadow(0 3px 5px rgba(0,0,0,.4)); }
+
+/* Fête des mères : bouquet de tulipes sur le coin */
+.xdeco-flowers { width: 86px; top: -56px; right: -20px; transform: rotate(10deg); filter: drop-shadow(0 4px 6px rgba(0,0,0,.4)); }
+
+/* Saint-Valentin : cœur percé d'une flèche sur le coin, qui bat doucement */
+.xdeco-heart { width: 86px; top: -46px; right: -30px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.45)); }
+.xdeco-heart svg { animation: fete-beat 2.4s ease-in-out infinite; transform-origin: 45% 50%; }
+@keyframes fete-beat { 0%, 60%, 100% { transform: rotate(8deg) scale(1); } 70% { transform: rotate(8deg) scale(1.07); } 80% { transform: rotate(8deg) scale(1); } 90% { transform: rotate(8deg) scale(1.05); } }
+
+@media (max-width: 640px) {
+  .xdeco-hat { width: 68px; top: -40px; right: -10px; }
+  .xdeco-hat.xdeco-hat-sm { width: 46px; top: -27px; right: -6px; }
+  .xdeco-drop { right: -22px; }
+  .xdeco-flowers { width: 64px; top: -42px; right: -8px; }
+  .xdeco-heart { width: 68px; top: -38px; right: -8px; }
+  .xdeco-tag { width: 44px; top: -34px; right: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xdeco-garland .glow, .xdeco-drop .glow, .xdeco-tag, .xdeco-heart svg, .fete-cta::after { animation: none; }
+}
+
+/* Noël : guirlande qui fait tout le tour de la carte (dessinée par js/fetes.js) */
+.xdeco-frame { top: -22px; left: -22px; z-index: 1; }
+.xdeco-frame svg { width: auto; overflow: visible; }
+.xdeco-frame .glow { animation: fete-glow 2.8s ease-in-out infinite; }
+.xdeco-frame .bulb:nth-of-type(3n) .glow { animation-delay: -.9s; }
+.xdeco-frame .bulb:nth-of-type(3n+1) .glow { animation-delay: -1.9s; }
+.xdeco-frame .bulb:nth-of-type(4n) .glow { animation-duration: 3.6s; }
+@media (prefers-reduced-motion: reduce) {
+  .xdeco-frame .glow { animation: none; }
+}

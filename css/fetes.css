@@ -315,8 +315,9 @@
 @media (prefers-reduced-motion: reduce) { .fete-form-flash { animation: none; } }
 
 /* ----- Prix exceptionnel de la fête : ancien prix barré + nouveau prix d'une autre couleur ----- */
-/* --fete-promo : couleur de la réduction (vert du site, se détache du doré de Noël) */
+/* --fete-promo : couleur du prix réduit (par défaut le vert du site ; Noël : rouge de fête) */
 :root { --fete-promo: #C0FF72; --fete-promo-ink: #0D0F0A; }
+.fete-noel { --fete-promo: #FF6B5E; }
 .fete-prix-barre {
   margin-right: 10px; font-size: 2.2rem; font-weight: 900; line-height: 1;
   color: var(--color-text-muted); opacity: .75;
@@ -333,22 +334,15 @@
   margin: 8px 0 2px;
 }
 .fete-etiquettes .fete-badge-cadeau { margin: 0; align-self: auto; }
-.fete-promo-ligne {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 3px 10px; border-radius: 999px;
-  background: color-mix(in srgb, var(--fete-promo) 14%, transparent);
-  border: 1px solid color-mix(in srgb, var(--fete-promo) 45%, transparent);
-  color: var(--fete-promo); font-size: .72rem; font-weight: 700; letter-spacing: .02em;
-  max-width: 100%; text-align: center;
+/* petit dessin du thème posé sur le nouveau prix (houx pour Noël) */
+.pack-price strong.fete-prix-promo { position: relative; }
+.fete-prix-ico {
+  position: absolute; top: -17px; right: -21px; width: 33px; line-height: 0;
+  transform: rotate(14deg); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .45));
 }
-.fete-promo-ligne b { white-space: nowrap; }
-.fete-promo-ligne b {
-  padding: 1px 7px; border-radius: 999px; font-weight: 900;
-  background: var(--fete-promo); color: var(--fete-promo-ink);
-}
+.fete-prix-ico svg { width: 100%; height: auto; }
 @media (max-width: 380px) {
   .fete-prix-barre, .pack-price strong.reduced.fete-prix-promo { font-size: 1.9rem; }
-  .fete-promo-ligne { font-size: .68rem; padding: 3px 8px; }
   .fete-prix-barre { margin-right: 6px; }
 }
 .fete-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

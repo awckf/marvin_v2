@@ -44,7 +44,10 @@ var FETE = { theme: 'noel', jusquau: '2026-12-24' };
       msg: 'offrez du sport plutôt qu\'une écharpe de plus', court: 'offrez du sport !',
       cta: 'Carte cadeau', lien: '#contact', compte: '12-24',
       // guirlande tout autour des 3 packs + bonnet sur le Premium
-      deco: [['tous', 'frame', 'full'], ['premium', 'hat']],
+      // tour de carte : 'frame' (guirlande lumineuse), 'sapin' + 'cadre' ou 'coins' (branches), 'mix' (les deux)
+      // la carte de l'offre (À la séance) brille : guirlande + sapin léger ; les packs restent calmes : sapin léger
+      // (autres variantes à comparer : ?deco=guirlande, sapin, coins, mix, coins-flocons, crescendo-flocons…)
+      deco: [['pack1', 'mix'], ['pack2', 'sapin', 'cadre'], ['pack3', 'sapin', 'cadre'], ['premium', 'hat']],
       // prix exceptionnel : ancien prix barré (net Hexa-coop), nouveau prix, tarif plein correspondant
       promo: [{ carte: 'À la séance', prix: '35€', plein: '70€', ico: 'houx' }]
     },
@@ -201,7 +204,7 @@ var FETE = { theme: 'noel', jusquau: '2026-12-24' };
 
   // Guirlande « cadre » : suit tout le bord arrondi d'une carte, recalculée à sa taille.
   var FRAME_COLORS = [['#FFF3C4','#F5C451','#C98F12'],['#FFC2BC','#E5574C','#A8261E'],['#F1FFD9','#C0FF72','#6FB52A'],['#FFFFFF','#EAF0E6','#A9B4A2'],['#DDF1FF','#7FC8F8','#2F86C4']];
-  function frameSVG(w, h, n, mode) {
+  function frameSVG(w, h, n, mode, style) {
     var P = 22, R = 14, STEP = 46, r = function (v) { return Math.round(v * 10) / 10; };
     var x0 = P, y0 = P, x1 = P + w, y1 = P + h;
     // tronçons du contour (sens horaire) : droites et quarts de cercle
@@ -245,6 +248,21 @@ var FETE = { theme: 'noel', jusquau: '2026-12-24' };
               '<radialGradient id="xhH' + i + '_' + n + '"><stop offset="0" stop-color="' + c[1] + '" stop-opacity=".85"/><stop offset="1" stop-color="' + c[1] + '" stop-opacity="0"/></radialGradient>';
     });
     defs += '</defs>';
+    if (style === 'flocons') {
+      // guirlande de flocons : fil argenté, flocons blancs qui scintillent doucement
+      var fl = '';
+      for (var k = 0; k < count; k++) {
+        var p = at(from + k * step), tk = k % 3 ? 0.8 : 1.05;
+        fl += '<g class="bulb" transform="translate(' + r(p[0]) + ' ' + r(p[1]) + ') rotate(' + (k * 23 % 60) + ') scale(' + tk + ')">' +
+          '<circle class="glow" r="9" fill="url(#xhSn' + n + ')"/>' +
+          '<g stroke="#F4F7F2" stroke-width="1.6" stroke-linecap="round" fill="none">' +
+          [0, 60, 120, 180, 240, 300].map(function (a) { return '<path transform="rotate(' + a + ')" d="M0 0V-7M0 -4l-2.4 -2M0 -4l2.4 -2"/>'; }).join('') +
+          '</g><circle r="1.6" fill="#FFFFFF"/></g>';
+      }
+      return '<svg width="' + (w + 2 * P) + '" height="' + (h + 2 * P) + '" viewBox="0 0 ' + (w + 2 * P) + ' ' + (h + 2 * P) + '">' +
+        '<defs><radialGradient id="xhSn' + n + '"><stop offset="0" stop-color="#DDF1FF" stop-opacity=".8"/><stop offset="1" stop-color="#DDF1FF" stop-opacity="0"/></radialGradient></defs>' +
+        '<path d="' + wire + '" fill="none" stroke="#C9D3D8" stroke-width=".9" opacity=".7"/>' + fl + '</svg>';
+    }
     for (var j = 0; j < count; j++) {
       var b = at(from + j * step), ci = j % FRAME_COLORS.length, rot = (j % 2 ? 7 : -7);
       bulbs += '<g class="bulb" transform="translate(' + r(b[0]) + ' ' + r(b[1]) + ') rotate(' + rot + ')">' +
@@ -257,7 +275,111 @@ var FETE = { theme: 'noel', jusquau: '2026-12-24' };
       '<path d="' + wire2 + '" fill="none" stroke="#24301C" stroke-width="1.3"/>' +
       '<path d="' + wire + '" fill="none" stroke="#5E7350" stroke-width="1.2" stroke-dasharray="3 1.5"/>' + bulbs + '</svg>';
   }
-  function putFrame(card, mode) {
+  // Cadre de branches de sapin enneigées (façon couronne), recalculé à la taille de la carte.
+  function rnd(seed) { return function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }; }
+  // une branche dirigée vers +x, longueur L : tige, aiguilles des deux côtés, petites ramilles, neige
+  // deux teintes : 'cadre' (vert sapin profond, neige en flocons) et 'coins' (vert clair givré, plus touffu)
+  var TEINTES = {
+    cadre: { bois: '#4B3A26', dos: '#1F4A28', mil: '#357045', clair: '#6FA678', neige: 0.16, ep: 11, pas: 3.3 },
+    coins: { bois: '#6B5A40', dos: '#3D6A3A', mil: '#6C9A58', clair: '#B4D0A4', neige: 0.3, ep: 14, pas: 2.5 }
+  };
+  function brancheSVG(L, seed, T) {
+    T = T || TEINTES.cadre;
+    var R = rnd(seed), f = function (v) { return Math.round(v * 10) / 10; };
+    var dos = '', mil = '', clair = '', bois = '', neige = '';
+    function rameau(x0, y0, ang, len, ep, prof) {
+      var ca = Math.cos(ang), sa = Math.sin(ang);
+      bois += 'M' + f(x0) + ' ' + f(y0) + 'L' + f(x0 + ca * len) + ' ' + f(y0 + sa * len);
+      for (var t = 3; t < len; t += T.pas) {
+        var px = x0 + ca * t, py = y0 + sa * t, nl = ep * (1 - 0.6 * t / len) * (0.85 + R() * 0.3);
+        [-1, 1].forEach(function (cote) {
+          var a = ang + cote * (0.75 + R() * 0.25);
+          var seg = 'M' + f(px) + ' ' + f(py) + 'L' + f(px + Math.cos(a) * nl) + ' ' + f(py + Math.sin(a) * nl);
+          var q = R(); if (q < 0.4) dos += seg; else if (q < 0.8) mil += seg; else clair += seg;
+          // neige sur le dessus des aiguilles (côté « haut » de la branche)
+          if (cote < 0 && R() < T.neige) neige += '<ellipse cx="' + f(px + Math.cos(a) * nl * 0.7) + '" cy="' + f(py + Math.sin(a) * nl * 0.7) + '" rx="' + f(1.4 + R() * 1.6) + '" ry="' + f(1 + R()) + '"/>';
+        });
+      }
+      neige += '<circle cx="' + f(x0 + ca * len) + '" cy="' + f(y0 + sa * len) + '" r="' + f(1.6 + R()) + '"/>';
+      if (prof > 0) [0.3, 0.55].forEach(function (k, i) {
+        rameau(x0 + ca * len * k, y0 + sa * len * k, ang + (i ? 0.5 : -0.5) * (0.8 + R() * 0.4), len * (0.42 + R() * 0.1), ep * 0.8, prof - 1);
+      });
+    }
+    rameau(0, 0, 0, L, T.ep, 1);
+    return '<path d="' + bois + '" stroke="' + T.bois + '" stroke-width="1.5" fill="none" stroke-linecap="round"/>' +
+      '<path d="' + dos + '" stroke="' + T.dos + '" stroke-width="1.5" fill="none" stroke-linecap="round"/>' +
+      '<path d="' + mil + '" stroke="' + T.mil + '" stroke-width="1.3" fill="none" stroke-linecap="round"/>' +
+      '<path d="' + clair + '" stroke="' + T.clair + '" stroke-width="1.1" fill="none" stroke-linecap="round"/>' +
+      '<g fill="#F4F7F2" opacity=".9">' + neige + '</g>';
+  }
+  // flocon blanc (comme les décorations de la photo)
+  function flocon(x, y, t) {
+    var g = '<g transform="translate(' + x + ' ' + y + ') scale(' + t + ')" stroke="#F4F7F2" stroke-width="2.2" stroke-linecap="round" fill="none">';
+    for (var i = 0; i < 6; i++) g += '<path transform="rotate(' + i * 60 + ')" d="M0 0V-11M0 -6l-3.5 -3M0 -6l3.5 -3"/>';
+    return g + '<circle r="2.2" fill="#F4F7F2" stroke="none"/></g>';
+  }
+  function sapinSVG(w, h, n, mode) {
+    var P = 30, W = w + 2 * P, H = h + 2 * P, R = rnd(7 + n), out = '', f = function (v) { return Math.round(v * 10) / 10; };
+    var defs = '<defs>';
+    for (var v = 0; v < 3; v++) defs += '<g id="xhBr' + v + '_' + n + '">' + brancheSVG(78, 11 + v * 17, TEINTES[mode] || TEINTES.cadre) + '</g>';
+    defs += '</defs>';
+    function br(x, y, deg, k) {
+      out += '<use href="#xhBr' + Math.floor(R() * 3) + '_' + n + '" transform="translate(' + f(x) + ' ' + f(y) + ') rotate(' + f(deg) + ') scale(' + f(k) + ')"/>';
+    }
+    var x0 = P, y0 = P, x1 = P + w, y1 = P + h;
+    if (mode === 'coins') {
+      // version « affiche » : gros bouquets givrés dans les coins du haut, branches qui retombent
+      // le long des côtés, rangée de branches en bas ; le milieu des côtés reste dégagé
+      [[x0, 1], [x1, -1]].forEach(function (c) {
+        var x = c[0], s = c[1], a = function (deg) { return s > 0 ? deg : 180 - deg; };
+        [[-4, 1.1], [26, 0.75], [88, 1.05]].forEach(function (b) {
+          br(x - s * 8, y0 - 8, a(b[0]) + (R() - 0.5) * 8, b[1]);
+        });
+        br(x - s * 6, y1 + 6, a(-10), 0.95);                    // coin du bas
+        br(x - s * 6, y1 + 4, a(-82), 0.9);
+      });
+      return '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' + defs +
+        '<g style="filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))">' + out + '</g>' +
+        flocon(f(x1 - 14), f(y0 + 10), 0.75) + flocon(f(x0 + 10), f(y1 - 4), 0.7) + '</svg>';
+    }
+    // côtés : branches couchées le long du bord, sens alternés
+    function cote(ax, ay, bx, by, deg) {
+      var len = Math.hypot(bx - ax, by - ay), nb = Math.max(1, Math.round(len / 210));
+      for (var i = 0; i < nb; i++) {
+        var t = (i + 0.5) / nb, x = ax + (bx - ax) * t, y = ay + (by - ay) * t, sens = i % 2 ? 180 : 0;
+        br(x - Math.cos((deg + sens) * Math.PI / 180) * 34, y - Math.sin((deg + sens) * Math.PI / 180) * 34, deg + sens + (R() - 0.5) * 16, 0.7 + R() * 0.2);
+      }
+    }
+    cote(x0 + 60, y0, x1 - 60, y0, 0);
+    cote(x1, y0 + 60, x1, y1 - 60, 90);
+    cote(x1 - 60, y1, x0 + 60, y1, 180);
+    cote(x0, y1 - 60, x0, y0 + 60, 270);
+    // coins : bouquets plus fournis (le long des deux bords + vers l'intérieur)
+    [[x0, y0, 0], [x1, y0, 90], [x1, y1, 180], [x0, y1, 270]].forEach(function (c) {
+      [-4, 94].forEach(function (a) {
+        br(c[0] - 4 * Math.cos((c[2] + 45) * Math.PI / 180), c[1] - 4 * Math.sin((c[2] + 45) * Math.PI / 180), c[2] + a + (R() - 0.5) * 10, 0.75);
+      });
+    });
+    var flocons = flocon(f(x0 + 6), f(y0 + 8), 0.9) + flocon(f(x1 - 10), f(y1 - 6), 0.8) + flocon(f(x1 - 4), f(y0 + h * 0.45), 0.55);
+    return '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' + defs +
+      '<g style="filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))">' + out + '</g>' + flocons + '</svg>';
+  }
+  function putSapin(card, mode) {
+    var d = document.createElement('div');
+    d.className = 'xdeco xdeco-sapin';
+    d.setAttribute('aria-hidden', 'true');
+    card.appendChild(d);
+    var n = ++uid, lastW = 0, lastH = 0;
+    function draw() {
+      var w = card.offsetWidth, h = card.offsetHeight;
+      if (w === lastW && h === lastH) return;
+      lastW = w; lastH = h;
+      d.innerHTML = sapinSVG(w, h, n, mode || 'cadre');
+    }
+    draw();
+    if ('ResizeObserver' in window) new ResizeObserver(draw).observe(card);
+  }
+  function putFrame(card, mode, style) {
     var d = document.createElement('div');
     d.className = 'xdeco xdeco-frame';
     d.setAttribute('aria-hidden', 'true');
@@ -267,7 +389,7 @@ var FETE = { theme: 'noel', jusquau: '2026-12-24' };
       var w = card.offsetWidth, h = card.offsetHeight;
       if (w === lastW && h === lastH) return;
       lastW = w; lastH = h;
-      d.innerHTML = frameSVG(w, h, n, mode || 'full');
+      d.innerHTML = frameSVG(w, h, n, mode || 'full', style);
     }
     draw();
     if ('ResizeObserver' in window) new ResizeObserver(draw).observe(card);
@@ -378,10 +500,31 @@ var FETE = { theme: 'noel', jusquau: '2026-12-24' };
       pack1: tous[0] ? [tous[0]] : [], pack2: tous[1] ? [tous[1]] : [], pack3: tous[2] ? [tous[2]] : [] };
     if (theme.cadeau) cadeau();
     if (theme.promo) promos();
-    theme.deco.forEach(function (d) {
+    // aperçu : ?deco=guirlande | sapin | coins remplace le décor de tour de carte
+    // aperçu : ?deco=<variante> remplace le décor de tour de carte (le bonnet et le reste sont gardés)
+    // mix : [cible, 'mix', branches 'cadre'|'coins', guirlande 'ampoules'|'flocons', tour 'full'|'top'|'top-right']
+    var fd = /[?&]deco=([a-z-]+)/.exec(location.search);
+    var tour = {
+      guirlande: [['tous', 'frame', 'full']],
+      sapin: [['tous', 'sapin', 'cadre']],
+      coins: [['tous', 'sapin', 'coins']],
+      mix: [['tous', 'mix']],
+      hierarchie: [['pack1', 'mix'], ['pack2', 'sapin', 'cadre'], ['pack3', 'sapin', 'cadre']],
+      'coins-guirlande': [['pack1', 'mix', 'coins'], ['pack2', 'sapin', 'coins'], ['pack3', 'sapin', 'coins']],
+      'coins-flocons': [['pack1', 'mix', 'coins', 'flocons'], ['pack2', 'sapin', 'coins'], ['pack3', 'sapin', 'coins']],
+      // crescendo vers l'offre de la fête : la carte « À la séance » est la plus décorée (guirlande tout autour),
+      // l'Essentiel a la guirlande sur le haut, le Premium garde ses coins de sapin et son bonnet
+      'crescendo-guirlande': [['pack1', 'mix', 'coins', 'ampoules', 'full'], ['pack2', 'mix', 'coins', 'ampoules', 'top'], ['pack3', 'sapin', 'coins']],
+      'crescendo-flocons': [['pack1', 'mix', 'coins', 'flocons', 'full'], ['pack2', 'mix', 'coins', 'flocons', 'top'], ['pack3', 'sapin', 'coins']]
+    }[fd && fd[1]];
+    var tours = { frame: 1, sapin: 1, mix: 1 }, deco = theme.deco;
+    if (tour) deco = tour.concat(deco.filter(function (d) { return !tours[d[1]]; }));
+    deco.forEach(function (d) {
       var list = cibles[d[0]];
       for (var i = 0; i < list.length; i++) {
-        if (d[1] === 'frame') putFrame(list[i], d[2]); else put(list[i], d[1], d[2]);
+        // mix : branches légères dessous, guirlande lumineuse par-dessus
+        if (d[1] === 'mix') { putSapin(list[i], d[2] || 'cadre'); putFrame(list[i], d[4] || 'full', d[3]); }
+        else if (d[1] === 'frame') putFrame(list[i], d[2]); else if (d[1] === 'sapin') putSapin(list[i], d[2]); else put(list[i], d[1], d[2]);
       }
     });
   });

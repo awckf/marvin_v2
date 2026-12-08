@@ -425,3 +425,9 @@ a.fete-badge-cadeau:hover, a.fete-badge-cadeau:focus-visible { transform: transl
 @media (prefers-reduced-motion: reduce) {
   .xdeco-frame .glow { animation: none; }
 }
+
+/* Noël : cadre de branches de sapin enneigées (dessiné par js/fetes.js) */
+.xdeco-sapin { top: -30px; left: -30px; z-index: 1; }
+.xdeco-sapin svg { width: auto; overflow: visible; }
+/* les branches débordent de la carte : on les coupe au bord de l'écran (pas de défilement horizontal) */
+.fete-noel #tarifs { overflow-x: clip; }

@@ -293,8 +293,9 @@ var FETE = { theme: 'noel', jusquau: '2026-12-24' };
       var h = cartes[i].querySelector('h3');
       if (h && /^\s*À la séance/.test(h.textContent)) { carte = cartes[i]; break; }
     }
+    // le badge est aussi le raccourci vers le formulaire, option cadeau cochée
     if (carte) etiquettes(carte).insertAdjacentHTML('beforeend',
-      '<span class="fete-badge-cadeau fete-badge-cadeau--carte">' + GIFT + 'Idée cadeau</span>');
+      '<a href="#contact" class="fete-badge-cadeau fete-badge-cadeau--carte">' + GIFT + 'Idée cadeau</a>');
     var form = document.getElementById('contactForm');
     var legend = form && form.querySelector('fieldset legend');
     if (!legend) return;
@@ -319,12 +320,25 @@ var FETE = { theme: 'noel', jusquau: '2026-12-24' };
     }
     form.addEventListener('change', function (e) { if (e.target.name === 'demande') maj(); });
 
-    // En arrivant par le bouton du bandeau : option cadeau cochée + halo sur le formulaire
-    var cta = document.querySelector('.fete-cta');
-    if (cta) cta.addEventListener('click', function () {
+    // Badge « Idée cadeau » de la carte : option cadeau cochée + halo sur le formulaire
+    var badge = carte && carte.querySelector('.fete-badge-cadeau--carte');
+    if (badge) badge.addEventListener('click', function () {
       radio.checked = true; maj();
       form.classList.remove('fete-form-flash'); void form.offsetWidth; form.classList.add('fete-form-flash');
     });
+
+    // Bouton du bandeau : mène à la carte décorée (prix de la fête, idée cadeau), centrée à l'écran
+    var cta = document.querySelector('.fete-cta');
+    if (cta && carte) {
+      carte.id = carte.id || 'carte-cadeau';
+      cta.setAttribute('href', '#' + carte.id);
+      cta.addEventListener('click', function (e) {
+        e.preventDefault();
+        var doux = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        carte.scrollIntoView({ block: 'center', behavior: doux ? 'smooth' : 'auto' });
+        carte.classList.remove('fete-carte-flash'); void carte.offsetWidth; carte.classList.add('fete-carte-flash');
+      });
+    }
   }
 
   // Prix exceptionnel de la fête sur une carte : ancien prix barré + nouveau prix

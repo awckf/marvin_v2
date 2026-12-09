@@ -201,7 +201,6 @@
   --color-border: rgba(255, 210, 122, .24);
 }
 .fete-noel .pack-card-highlight { box-shadow: 0 0 34px rgba(255, 210, 122, .16); }
-.fete-noel .pack-card .btn-outline:hover { color: #3A1010; }
 /* Rouge & or */
 .fete-noel.fete-pal-rouge .pack-grid { --color-bg-alt: #1D1311; }
 .fete-noel.fete-pal-rouge .pack-card-highlight { background: linear-gradient(180deg, #3A1513 0%, #1D1311 55%); }
@@ -282,7 +281,6 @@
 .fete-th .price-discovery .table-tag-accent,
 .fete-th .pack-grid .check,
 .fete-th .price-discovery .btn-accent,
-.fete-th .pack-card .btn-outline:hover { color: var(--th-ink); }
 .fete-th .xdeco-tag { color: var(--th-accent); }
 .fete-th .fete-badge-cadeau { background: var(--th-accent); color: var(--th-ink); }
 

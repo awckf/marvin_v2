@@ -65,7 +65,11 @@ p { margin: 0 0 1em; }
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 14px 28px;
+  font-family: inherit; /* un <button> ne reprend pas la police du site tout seul (sinon Arial) */
+  padding: 10px 32px;
+  min-height: 46px;
+  line-height: 1.6;
+  white-space: nowrap;
   border-radius: 999px;
   font-weight: 700;
   font-size: 0.95rem;
@@ -79,18 +83,22 @@ p { margin: 0 0 1em; }
   color: var(--color-bg);
   border-color: var(--color-accent);
 }
-.btn-accent:hover {
+/* Survol commun à tous les boutons (pleins ou en contour) : fond sombre,
+   texte, bordure et halo à la couleur du bouton (--color-accent de la carte ou du site) */
+.btn-accent:hover, .btn-outline:hover, .btn-whatsapp:hover {
   background: var(--color-bg-raised);
   color: var(--color-accent);
-  box-shadow: 0 0 22px rgba(192,255,114,.35);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--color-accent) 35%, transparent);
 }
 .btn-outline { background: transparent; border-color: var(--color-accent); color: var(--color-text); }
-.btn-outline:hover { background: var(--color-accent); color: var(--color-bg); }
 .btn-whatsapp { background: transparent; color: var(--color-text); border-color: var(--color-accent); }
 .btn-whatsapp svg { color: #25D366; }
-.btn-whatsapp:hover { background: var(--color-accent); color: var(--color-bg); }
 .btn-lg { padding: 13px 34px; font-size: 1.05rem; line-height: 1.45; }
-.btn-block { width: 100%; }
+/* Boutons des sections : même gabarit partout (hauteur 46px, marges intérieures identiques),
+   largeur ajustée au texte ; les « blocs » sont centrés dans leur carte.
+   Exceptions voulues : le bouton du hero (.btn-lg, appel principal) et celui de l'en-tête (.nav-cta, compact). */
+.btn-block { display: flex; width: fit-content; max-width: 100%; margin-left: auto; margin-right: auto; align-self: center; }
 
 /* ==========================================================================
    Header
@@ -137,6 +145,8 @@ p { margin: 0 0 1em; }
   border-radius: 999px;
 }
 .nav-cta:hover { background: var(--color-bg-raised); color: var(--color-accent) !important; }
+/* même graisse que les autres boutons (les liens du menu restent en 600) */
+.primary-nav .nav-cta { font-weight: 700; }
 
 .nav-toggle {
   display: none;
@@ -373,10 +383,7 @@ p { margin: 0 0 1em; }
   margin: 24px 0 40px;
   transform: none;
 }
-.price-discovery-cta {
-  align-self: center;
-  min-width: 220px;
-}
+.price-discovery-cta { align-self: center; }
 .price-desc { font-size: .9rem; color: var(--color-text-muted); }
 .price-discovery-tag { margin-left: 0; }
 .price-discovery-tag sup { font-size: .7em; line-height: 0; }
@@ -389,7 +396,6 @@ p { margin: 0 0 1em; }
   .price-discovery .price-desc { margin: 0; max-width: 46ch; }
   .price-discovery-action { display: flex; align-items: center; gap: 24px; flex-shrink: 0; }
   .price-discovery .price-block-lg { margin: 0; text-align: right; }
-  .price-discovery-cta { min-width: 180px; }
 }
 .price-block-lg { margin: 18px 0 20px; white-space: nowrap; }
 .price-block-lg strong.reduced { font-size: 2.4rem; font-weight: 900; color: var(--color-accent); line-height: 1; }
@@ -531,6 +537,7 @@ p { margin: 0 0 1em; }
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28);
 }
 .pack-card-neutre .btn-outline { border-color: rgba(255, 255, 255, .3); }
+.pack-card-neutre .btn-outline:hover { border-color: var(--color-accent); }
 /* Essentiel en gris anthracite métallisé (pastilles, prix, nom) : se distingue du blanc d'« À la séance » ; le Premium est en or / couleur d'accent */
 .pack-card-silver {
   --color-accent: #A2A8AF;
@@ -555,7 +562,15 @@ p { margin: 0 0 1em; }
 }
 .pack-card-silver .pack-price strong:not(.reduced),
 .pack-card-silver p strong { color: #BCC1C7; }
-.pack-card-silver .btn-outline { border-color: rgba(162, 168, 175, .65); }
+/* bouton de l'Essentiel plein, en gris métallisé comme sa pastille (À la séance : contour ; Premium : or plein) */
+.pack-card-silver .btn-outline {
+  background: linear-gradient(180deg, #8A9199 0%, #5C636B 100%);
+  border-color: rgba(255, 255, 255, .14);
+  color: #FFFFFF;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25);
+}
+/* survol : même règle que tous les boutons (fond sombre, texte et halo gris argent) */
+.pack-card-silver .btn-outline:hover { background: var(--color-bg-raised); color: #C9CDD2; border-color: rgba(162, 168, 175, .7); box-shadow: 0 0 22px rgba(162, 168, 175, .35); }
 .pack-duration {
   display: inline-block;
   background: var(--color-accent);
@@ -637,6 +652,8 @@ p { margin: 0 0 1em; }
   flex-direction: column;
 }
 #temoignages { padding: 72px 0; }
+/* clic sur « Témoignages » : même marge sous l'en-tête que les autres sections (padding réduit de 24px) */
+#temoignages { scroll-margin-top: 24px; }
 /* Carrousel d'avis : défilement natif (scroll-snap), 3 cartes visibles sur ordinateur,
    2 sur tablette, 1 + aperçu de la suivante sur mobile */
 .testimonials-track {
@@ -856,9 +873,12 @@ fieldset.form-row { border: none; padding: 0; margin: 0; }
 
 @media (max-width: 640px) {
   .section { padding: 64px 0; }
+  /* ancres : l'en-tête mobile est plus haut que le padding réduit → titre à ~20px sous l'en-tête */
+  .section { scroll-margin-top: 32px; }
   .cards-grid { grid-template-columns: 1fr; }
   .pack-grid { grid-template-columns: 1fr; }
   #temoignages { padding: 56px 0; }
+  #temoignages { scroll-margin-top: 40px; }
   .testimonials-track { grid-auto-columns: 86%; gap: 14px; }
   .testimonials-track .testimonial-card { padding: 24px 22px 20px; }
   .hexacoop-headline { flex-direction: column; align-items: flex-start; }

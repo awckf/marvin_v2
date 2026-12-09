@@ -34,7 +34,7 @@ var FETE = { theme: 'noel', jusquau: '2026-12-24' };
   // harmonise : true = la séance découverte et les packs prennent les couleurs de l'ambiance
   // trait : style du trait sous le bandeau — 'rayures' | 'lumineux' | 'festons' | 'couture' | 'fanions'
   // compte : 'MM-JJ' = jour J du compte à rebours (sinon la date de fin de FETE, si réglée).
-  // promo : [{ carte: titre de la carte, prix: nouveau prix net, plein: nouveau tarif plein, ico: petit dessin (SVG.houx…) }]
+  // promo : [{ carte: titre de la carte, prix: nouveau prix net, plein: nouveau tarif plein, mois: nouveau total mensuel, tag: étiquette sous le prix, ico: petit dessin (SVG.houx…) }]
   //         → l'ancien prix est barré ; l'offre s'arrête avec le mode (date jusquau).
   var THEMES = {
     'noel': {
@@ -49,7 +49,8 @@ var FETE = { theme: 'noel', jusquau: '2026-12-24' };
       // (autres variantes à comparer : ?deco=guirlande, sapin, coins, mix, coins-flocons, crescendo-flocons…)
       deco: [['pack1', 'mix'], ['pack2', 'sapin', 'cadre'], ['pack3', 'sapin', 'cadre'], ['premium', 'hat']],
       // prix exceptionnel : ancien prix barré (net Hexa-coop), nouveau prix, tarif plein correspondant
-      promo: [{ carte: 'À la séance', prix: '35€', plein: '70€', ico: 'houx' }]
+      promo: [{ carte: 'À la séance', prix: '35€', plein: '70€' },
+              { carte: 'Pack Essentiel', prix: '32,50€', plein: '65€', mois: '130€/mois', tag: 'Bonnes résolutions' }]
     },
     'black-friday': {
       trait: 'rayures', palette: 'neon', harmonise: true,
@@ -502,6 +503,12 @@ var FETE = { theme: 'noel', jusquau: '2026-12-24' };
         if (o.ico && SVG[o.ico]) prix.insertAdjacentHTML('beforeend', '<span class="fete-prix-ico" aria-hidden="true">' + SVG[o.ico] + '</span>');
         var note = cartes[i].querySelector('.pack-caption .dim');
         if (note && o.plein) note.textContent = note.textContent.replace(/tarif plein (\d+€)/, 'tarif plein ' + o.plein + ' au lieu de $1');
+        // étiquette propre à l'offre (ex. « Bonnes résolutions »), distincte du badge « Idée cadeau »
+        if (o.tag) etiquettes(cartes[i]).insertAdjacentHTML('beforeend',
+          '<span class="fete-tag-promo"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l2.4 6.9H22l-6 4.6 2.3 7.1L12 16.3 5.7 20.6 8 13.5 2 8.9h7.6z"/></svg>' + o.tag + '</span>');
+        // total mensuel des packs (« soit 150€/mois ») : ancien total barré + nouveau
+        var mois = cartes[i].querySelector('.pack-caption > strong');
+        if (mois && o.mois) mois.innerHTML = '<del class="fete-mois-barre"><span class="fete-sr">au lieu de </span>' + mois.textContent + '</del> ' + o.mois;
         return;
       }
     });

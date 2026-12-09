@@ -205,30 +205,26 @@
 /* Rouge & or */
 .fete-noel.fete-pal-rouge .pack-grid { --color-bg-alt: #1D1311; }
 .fete-noel.fete-pal-rouge .pack-card-highlight { background: linear-gradient(180deg, #3A1513 0%, #1D1311 55%); }
+/* Essentiel : dégradé à mi-chemin entre À la séance (uni) et le Premium → crescendo */
+.fete-noel.fete-pal-rouge .pack-card-silver { background: linear-gradient(180deg, #311614 0%, #1D1311 55%); }
 /* Vert sapin & or */
 .fete-noel.fete-pal-sapin .pack-grid { --color-accent: #F5C451; --color-border: rgba(245, 196, 81, .24); --color-bg-alt: #0F2219; }
 .fete-noel.fete-pal-sapin .pack-card-highlight { background: linear-gradient(180deg, #17452E 0%, #0F2219 55%); }
+.fete-noel.fete-pal-sapin .pack-card-silver { background: linear-gradient(180deg, #143A29 0%, #0F2219 55%); }
 /* Nuit d'hiver */
 .fete-noel.fete-pal-nuit .pack-grid { --color-bg-alt: #10182B; }
 .fete-noel.fete-pal-nuit .pack-card-highlight { background: linear-gradient(180deg, #1C2C57 0%, #10182B 55%); }
+.fete-noel.fete-pal-nuit .pack-card-silver { background: linear-gradient(180deg, #18264A 0%, #10182B 55%); }
 
 
-/* ----- Noël : la séance découverte prend aussi les couleurs du thème ----- */
-.fete-noel .price-discovery {
-  --color-accent: #FFD27A;
-  --color-border: rgba(255, 210, 122, .24);
-  box-shadow: 0 0 30px rgba(255, 210, 122, .14), var(--shadow);
-}
-.fete-noel .price-discovery .btn-accent { color: #3A1010; }
-/* Survol : fond sombre + texte et halo à la couleur du thème (sinon le texte foncé disparaît) */
-.fete-noel .price-discovery .btn-accent:hover,
+/* ----- Noël : la séance découverte reste au vert de la marque -----
+   Même couleur que les boutons « Réserver » de l'en-tête et du hero ;
+   l'or reste réservé au Pack Premium (gamme neutre → argent → or). */
+/* Survol des thèmes (fete-th) : fond sombre + texte et halo à la couleur du thème */
 .fete-th .price-discovery .btn-accent:hover {
   color: var(--color-accent);
   box-shadow: 0 0 22px color-mix(in srgb, var(--color-accent) 35%, transparent);
 }
-.fete-noel.fete-pal-rouge .price-discovery { background: linear-gradient(180deg, #2E1412 0%, #1D1311 70%); }
-.fete-noel.fete-pal-sapin .price-discovery { --color-accent: #F5C451; --color-border: rgba(245, 196, 81, .24); background: linear-gradient(180deg, #143A27 0%, #0F2219 70%); }
-.fete-noel.fete-pal-nuit .price-discovery { background: linear-gradient(180deg, #18264A 0%, #10182B 70%); }
 
 /* ----- Badge « Idée cadeau » sur la séance à l'unité (modes cadeau) ----- */
 .fete-badge-cadeau {
@@ -336,10 +332,11 @@ a.fete-badge-cadeau:hover, a.fete-badge-cadeau:focus-visible { transform: transl
 /* --fete-promo : couleur du prix réduit (par défaut le vert du site ; Noël : rouge de fête) */
 :root { --fete-promo: #C0FF72; --fete-promo-ink: #0D0F0A; }
 .fete-noel { --fete-promo: #FF6B5E; }
+/* ancien prix en retrait : ~60 % du nouveau, graisse moyenne, trait fin à la couleur de la promo */
 .fete-prix-barre {
-  margin-right: 10px; font-size: 2.2rem; font-weight: 900; line-height: 1;
-  color: var(--color-text-muted); opacity: .75;
-  text-decoration: line-through; text-decoration-thickness: 3px;
+  margin-right: 8px; font-size: 1.35rem; font-weight: 600; line-height: 1;
+  color: var(--color-text-muted); opacity: .85;
+  text-decoration: line-through; text-decoration-thickness: 2px;
   text-decoration-color: var(--fete-promo);
 }
 .pack-price strong.reduced.fete-prix-promo {
@@ -352,6 +349,16 @@ a.fete-badge-cadeau:hover, a.fete-badge-cadeau:focus-visible { transform: transl
   margin: 8px 0 2px;
 }
 .fete-etiquettes .fete-badge-cadeau { margin: 0; align-self: auto; }
+/* Étiquette d'offre (ex. « Bonnes résolutions ») : rouge de la fête comme le prix réduit,
+   en contour pour rester un cran sous le badge plein « Idée cadeau » */
+.fete-tag-promo {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 12px; border-radius: 999px;
+  font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em;
+  color: #FFD9D4; box-shadow: inset 0 0 0 1.5px var(--fete-promo);
+  background: color-mix(in srgb, var(--fete-promo) 16%, transparent);
+}
+.fete-tag-promo svg { width: 12px; height: 12px; color: var(--fete-promo); }
 /* petit dessin du thème posé sur le nouveau prix (houx pour Noël) */
 .pack-price strong.fete-prix-promo { position: relative; }
 .fete-prix-ico {
@@ -360,9 +367,14 @@ a.fete-badge-cadeau:hover, a.fete-badge-cadeau:focus-visible { transform: transl
 }
 .fete-prix-ico svg { width: 100%; height: auto; }
 @media (max-width: 380px) {
-  .fete-prix-barre, .pack-price strong.reduced.fete-prix-promo { font-size: 1.9rem; }
-  .fete-prix-barre { margin-right: 6px; }
+  .pack-price strong.reduced.fete-prix-promo { font-size: 1.9rem; }
+  .fete-prix-barre { font-size: 1.15rem; margin-right: 6px; }
 }
+/* Essentiel en promo : le prix passe à la couleur de la fête (l'argent reste sur le nom et la pastille) */
+.pack-card-silver .pack-price strong.reduced.fete-prix-promo {
+  background: none; -webkit-text-fill-color: currentColor; filter: none;
+}
+.fete-mois-barre { color: var(--color-text-muted); font-weight: 600; text-decoration-color: var(--fete-promo); }
 .fete-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ----- Décorations des packs ----- */
